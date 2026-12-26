@@ -216,6 +216,9 @@
                     <div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 truncate">
                         <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> تطبيق عملي (Boomi/SQL/Snowflake)
                     </div>
+                    <div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 truncate">
+                        <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> م. هشام عاصم / أبو بكر سليمان (عربي)
+                    </div>
                 </div>
             </div>
         </section>
@@ -626,8 +629,14 @@
             const fmt = formatLabels[day.format] || formatLabels.article;
             const pts = getDayPoints(day);
             const isComplete = pts === 30;
+            const translateUrl = (day.url && day.url !== "#")
+                ? `https://translate.google.com/translate?sl=en&tl=ar&u=${encodeURIComponent(day.url)}`
+                : "";
             const urlHtml = day.url && day.url !== "#" 
-                ? `<a href="${day.url}" target="_blank" rel="noopener" class="text-emerald-600 dark:text-emerald-400 hover:underline font-bold flex items-center gap-1"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> فتح المصدر</a>`
+                ? `<div class="flex items-center gap-3">
+                     <a href="${day.url}" target="_blank" rel="noopener" class="text-emerald-600 dark:text-emerald-400 hover:underline font-bold flex items-center gap-1"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> فتح المصدر</a>
+                     <a href="${translateUrl}" target="_blank" rel="noopener" title="ترجمة المقال للعربية عبر Google Translate" class="text-sky-600 dark:text-sky-400 hover:underline font-bold flex items-center gap-1"><i class="fa-solid fa-language text-xs"></i> ترجمة للعربي</a>
+                   </div>`
                 : `<span class="text-slate-400 text-[11px]">مهمة تطبيقية خاصة</span>`;
 
             return `
