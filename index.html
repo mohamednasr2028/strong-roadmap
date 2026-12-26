@@ -1,765 +1,1002 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Strong | سترونج — خارطة إتقان Agentic AI</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0b1120" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0b1120;
-      --bg-grad: radial-gradient(circle at top right, rgba(56,189,248,0.12), transparent 45%),
-                 radial-gradient(circle at bottom left, rgba(16,185,129,0.08), transparent 40%),
-                 #0b1120;
-      --card: rgba(17, 24, 39, 0.85);
-      --card-solid: #111827;
-      --card-hover: rgba(30, 41, 59, 0.9);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.45);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #38bdf8;
-      --primary-deep: #0284c7;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --gold: #fbbf24;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      --radius: 18px;
-    }
-
-    * { box-sizing: border-box; font-family: 'Tajawal', system-ui, sans-serif; }
-
-    body {
-      margin: 0;
-      background: var(--bg-grad);
-      background-attachment: fixed;
-      color: var(--text);
-      line-height: 1.65;
-      min-height: 100vh;
-      padding-bottom: 70px;
-    }
-
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
-
-    /* Hero / Header */
-    .hero {
-      padding: 28px 0 22px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(11, 17, 32, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .logo-group { display: flex; align-items: center; gap: 12px; }
-    .logo-mark {
-      width: 44px; height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #0284c7, #10b981);
-      display: grid; place-items: center;
-      font-weight: 900; font-size: 1.3rem; color: #fff;
-      box-shadow: 0 6px 20px rgba(2,132,199,0.4);
-    }
-    .logo-text h1 { margin: 0; font-size: 1.45rem; font-weight: 900; letter-spacing: 0.3px; }
-    .logo-text h1 span { color: var(--primary); }
-    .logo-text p { margin: 0; font-size: 0.82rem; color: var(--muted); }
-
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    button {
-      background: rgba(30, 41, 59, 0.85);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.85rem;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    button:hover { border-color: var(--primary); transform: translateY(-1px); }
-    .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #0ea5e9);
-      border: none; color: #fff;
-      box-shadow: 0 4px 14px rgba(14,165,233,0.3);
-    }
-    .btn-emerald {
-      background: linear-gradient(135deg, #059669, #10b981);
-      border: none; color: #fff;
-    }
-    .btn-amber {
-      background: linear-gradient(135deg, #d97706, #f59e0b);
-      border: none; color: #0f172a;
-    }
-    .btn-gh {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: var(--primary);
-    }
-
-    /* Quote Banner */
-    .quote-banner {
-      margin: 22px 0;
-      padding: 20px 22px;
-      border-radius: var(--radius);
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.09), rgba(56, 189, 248, 0.07));
-      border: 1px solid rgba(251, 191, 36, 0.28);
-      box-shadow: var(--shadow);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .quote-content { max-width: 780px; }
-    .quote-label {
-      display: inline-block;
-      font-size: 0.72rem; font-weight: 800;
-      color: var(--gold);
-      background: rgba(251,191,36,0.14);
-      padding: 2px 10px; border-radius: 99px;
-      margin-bottom: 6px;
-    }
-    .quote-text { margin: 0; font-size: 1.15rem; font-weight: 800; color: #fef3c7; }
-    .quote-src { margin: 4px 0 0; font-size: 0.82rem; color: var(--muted); }
-
-    /* Stats */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-    .stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-    .stat-title { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
-    .stat-num { font-size: 1.85rem; font-weight: 900; color: #fff; margin: 4px 0 2px; line-height: 1.2; }
-    .stat-sub { font-size: 0.8rem; color: var(--muted); }
-    .bar {
-      height: 9px; border-radius: 99px;
-      background: rgba(15, 23, 42, 0.9);
-      overflow: hidden; margin-top: 10px;
-      border: 1px solid var(--border);
-    }
-    .bar-fill {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #10b981);
-      border-radius: 99px;
-      transition: width 0.35s ease;
-    }
-
-    /* Week Tabs */
-    .tabs {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      margin-bottom: 20px;
-      padding: 6px;
-      background: rgba(17, 24, 39, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      width: fit-content;
-      max-width: 100%;
-    }
-    .tab {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-    .tab:hover { color: #fff; transform: none; }
-    .tab.active {
-      background: linear-gradient(135deg, #0284c7, #0ea5e9);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(2,132,199,0.35);
-    }
-
-    /* Week Header & Grid */
-    .week-block { margin-bottom: 30px; }
-    .week-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .week-head h2 { margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--primary); }
-    .week-pill {
-      font-size: 0.8rem; font-weight: 700;
-      background: rgba(56,189,248,0.12);
-      color: var(--primary);
-      padding: 4px 12px; border-radius: 99px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex; flex-direction: column; gap: 12px;
-      transition: all 0.2s ease;
-    }
-    .card:hover { border-color: var(--border-strong); background: var(--card-hover); }
-    .card.completed {
-      border-color: rgba(16,185,129,0.55);
-      background: linear-gradient(180deg, rgba(16,185,129,0.09), rgba(17,24,39,0.9));
-    }
-
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .day-chip {
-      font-size: 0.76rem; font-weight: 700;
-      color: var(--primary);
-      background: rgba(56,189,248,0.12);
-      padding: 3px 10px; border-radius: 99px;
-    }
-    .pts-chip {
-      font-size: 0.76rem; font-weight: 800;
-      color: var(--gold);
-      background: rgba(251,191,36,0.14);
-      padding: 3px 10px; border-radius: 99px;
-      white-space: nowrap;
-    }
-    .card-title { margin: 8px 0 0; font-size: 1.05rem; font-weight: 800; color: #fff; }
-
-    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--muted); }
-    .type-tag {
-      background: rgba(148,163,184,0.14);
-      color: #e2e8f0;
-      padding: 2px 9px; border-radius: 8px; font-weight: 700;
-    }
-    .src-link { color: var(--primary); text-decoration: none; font-weight: 700; }
-    .src-link:hover { text-decoration: underline; }
-
-    .slot {
-      background: rgba(11, 17, 32, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.87rem;
-      color: #e2e8f0;
-    }
-    .slot b { display: block; font-size: 0.78rem; color: var(--primary); margin-bottom: 2px; }
-    .slot.practice b { color: var(--emerald); }
-
-    .note {
-      width: 100%;
-      background: rgba(11, 17, 32, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
-      padding: 8px 10px;
-      font-size: 0.82rem;
-      resize: vertical;
-      min-height: 38px;
-    }
-    .note:focus { outline: none; border-color: var(--primary); }
-
-    .done-toggle {
-      display: flex; align-items: center; gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      cursor: pointer;
-      font-size: 0.88rem; font-weight: 700;
-      color: #cbd5e1;
-      user-select: none;
-    }
-    .done-toggle input { width: 19px; height: 19px; accent-color: var(--emerald); cursor: pointer; }
-    .card.completed .done-toggle { color: var(--emerald); }
-
-    /* Modals */
-    .overlay {
-      display: none;
-      position: fixed; inset: 0;
-      background: rgba(2, 6, 23, 0.82);
-      backdrop-filter: blur(6px);
-      z-index: 9999;
-      justify-content: center; align-items: center;
-      padding: 16px;
-    }
-    .modal {
-      background: #111827;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      width: 100%; max-width: 460px;
-      max-height: 90vh; overflow-y: auto;
-      box-shadow: 0 24px 48px rgba(0,0,0,0.55);
-    }
-    .modal h3 { margin: 0 0 8px; font-size: 1.2rem; color: var(--primary); }
-    .modal p.desc { margin: 0 0 14px; font-size: 0.82rem; color: var(--muted); }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.82rem; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0b1120;
-      color: #fff;
-      font-size: 0.9rem;
-    }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--primary); }
-    .modal-status { font-size: 0.84rem; min-height: 22px; margin: 10px 0; color: var(--gold); font-weight: 700; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-
-    @media (max-width: 600px) {
-      .hero { padding: 16px 0; }
-      .grid { grid-template-columns: 1fr; }
-      .quote-text { font-size: 1rem; }
-      .tabs { width: 100%; }
-      .tab { flex: 1; text-align: center; padding: 7px 10px; font-size: 0.8rem; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strong | سترونج - خارطة طريق Agentic AI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.2);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 9999px;
+        }
+        .glass-card {
+            backdrop-filter: blur(12px);
+        }
+        .quote-fade {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .checkbox-pop:checked {
+            animation: pop 0.25s ease-out;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
 
-<header class="hero">
-  <div class="wrap hero-top">
-    <div class="logo-group">
-      <div class="logo-mark">S</div>
-      <div class="logo-text">
-        <h1><span>Strong</span> | سترونج</h1>
-        <p>خارطة إتقان Agentic AI • 45 دقيقة يومياً • Boomi & T-SQL & Snowflake</p>
-      </div>
-    </div>
-    <div class="actions">
-      <button class="btn-gh" onclick="openModal('ghModal')">☁️ مزامنة GitHub</button>
-      <button class="btn-primary" onclick="openModal('addModal')">➕ تمديد الخطة</button>
-      <button onclick="exportJson()">💾 تصدير</button>
-      <button onclick="document.getElementById('importInput').click()">📂 استيراد</button>
-      <input type="file" id="importInput" accept=".json" style="display:none" onchange="importJson(event)" />
-    </div>
-  </div>
-</header>
-
-<main class="wrap">
-  <!-- Quote Card -->
-  <section class="quote-banner">
-    <div class="quote-content">
-      <span class="quote-label">✨ وقود الهمة</span>
-      <p class="quote-text" id="quoteText"></p>
-      <p class="quote-src" id="quoteSrc"></p>
-    </div>
-    <button onclick="nextQuote()">🔄 حكمة أخرى</button>
-  </section>
-
-  <!-- Stats -->
-  <section class="stats">
-    <div class="stat">
-      <div class="stat-title">إجمالي النقاط</div>
-      <div class="stat-num" id="statPoints">0</div>
-      <div class="stat-sub" id="statMaxPts">من 0 نقطة</div>
-    </div>
-    <div class="stat">
-      <div class="stat-title">الأيام المنجزة</div>
-      <div class="stat-num" id="statDays">0 / 0</div>
-      <div class="bar"><div class="bar-fill" id="statBar"></div></div>
-    </div>
-    <div class="stat">
-      <div class="stat-title">نسبة الإنجاز والمستوى</div>
-      <div class="stat-num" id="statPct">0%</div>
-      <div class="stat-sub" id="statRank">البداية القوية</div>
-    </div>
-    <div class="stat">
-      <div class="stat-title">المزامنة السحابية</div>
-      <div class="stat-num" style="font-size:1.15rem;margin-top:8px;" id="syncState">محلي فقط</div>
-      <div class="stat-sub" id="syncTime">اضغط مزامنة GitHub</div>
-    </div>
-  </section>
-
-  <!-- Filters -->
-  <nav class="tabs" id="tabsBar">
-    <button class="tab active" onclick="setFilter('all', this)">الكل</button>
-    <button class="tab" onclick="setFilter(1, this)">الأسبوع 1</button>
-    <button class="tab" onclick="setFilter(2, this)">الأسبوع 2</button>
-    <button class="tab" onclick="setFilter(3, this)">الأسبوع 3</button>
-    <button class="tab" onclick="setFilter(4, this)">الأسبوع 4</button>
-    <button class="tab" onclick="setFilter('extra', this)">ممتد</button>
-  </nav>
-
-  <!-- Roadmap -->
-  <div id="roadmap"></div>
-</main>
-
-<!-- GitHub Sync Modal -->
-<div class="overlay" id="ghModal">
-  <div class="modal">
-    <h3>☁️ مزامنة التقدم مع GitHub</h3>
-    <p class="desc">
-      المستودع: <code>Mohamednasr2028/strong-roadmap</code> (ملف <code>data.json</code>).<br />
-      التوكن يُحفظ داخل متصفح هاتفك فقط ولا يُرفع إلى المستودع أبداً.
-    </p>
-    <div class="field">
-      <label>GitHub Personal Access Token</label>
-      <input type="password" id="ghToken" placeholder="github_pat_..." />
-    </div>
-    <div class="row">
-      <button class="btn-primary" style="flex:1" onclick="saveToken()">حفظ التوكن</button>
-      <button class="btn-emerald" style="flex:1" onclick="pushData()">⬆️ رفع (Push)</button>
-      <button class="btn-amber" style="flex:1" onclick="pullData()">⬇️ سحب (Pull)</button>
-    </div>
-    <div class="modal-status" id="ghStatus"></div>
-    <button style="width:100%" onclick="closeModal('ghModal')">إغلاق</button>
-  </div>
-</div>
-
-<!-- Add Custom Day Modal -->
-<div class="overlay" id="addModal">
-  <div class="modal">
-    <h3>➕ تمديد الخطة وإضافة مهمة جديدة</h3>
-    <div class="field">
-      <label>عنوان اليوم / المهمة</label>
-      <input type="text" id="cTitle" placeholder="مثال: بناء MCP Server بسيط" />
-    </div>
-    <div class="field">
-      <label>الأسبوع / القسم</label>
-      <select id="cWeek">
-        <option value="1">الأسبوع 1</option>
-        <option value="2">الأسبوع 2</option>
-        <option value="3">الأسبوع 3</option>
-        <option value="4">الأسبوع 4</option>
-        <option value="extra" selected>مهام ممتدة (الشهر الثاني)</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>الشكل (مقال / فيديو / ملخص / تطبيق)</label>
-      <input type="text" id="cType" value="🛠️ تطبيق عملي" />
-    </div>
-    <div class="field">
-      <label>اسم المصدر والرابط (اختياري)</label>
-      <input type="text" id="cSource" placeholder="مثال: Anthropic Docs" />
-      <input type="url" id="cLink" placeholder="https://..." style="margin-top:6px" />
-    </div>
-    <div class="field">
-      <label>المذاكرة (20 دقيقة)</label>
-      <textarea id="cStudy" rows="2"></textarea>
-    </div>
-    <div class="field">
-      <label>التطبيق العملي (25 دقيقة)</label>
-      <textarea id="cPractice" rows="2"></textarea>
-    </div>
-    <div class="field">
-      <label>النقاط</label>
-      <input type="number" id="cPoints" value="10" min="5" max="100" />
-    </div>
-    <div class="row">
-      <button class="btn-emerald" style="flex:1" onclick="addDay()">إضافة للجدول</button>
-      <button onclick="closeModal('addModal')">إلغاء</button>
-    </div>
-  </div>
-</div>
-
-<script>
-const GH = {
-  owner: 'Mohamednasr2028',
-  repo: 'strong-roadmap',
-  path: 'data.json',
-  branch: 'main'
-};
-
-const QUOTES = [
-  { text: "﴿ وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ﴾", src: "سورة العنكبوت — آية 69" },
-  { text: "«أحبُّ الأعمالِ إلى اللهِ أدومُها وإن قَلَّ»", src: "صحيح البخاري ومسلم" },
-  { text: "«احرِص على ما ينفعُك، واستَعِن باللهِ ولا تعجَز»", src: "صحيح مسلم" },
-  { text: "﴿ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ ﴾", src: "سورة آل عمران — آية 159" },
-  { text: "على قَدْرِ أهْلِ العَزْمِ تأتي العَزائِمُ.. وتَأتي على قَدْرِ الكِرامِ المَكارِمُ", src: "المتنبي" },
-  { text: "﴿ وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ ﴾", src: "سورة النجم — آية 39" },
-  { text: "لا تحسبنَّ المجدَ تمراً أنت آكلُه.. لن تبلغَ المجدَ حتى تلعقَ الصَّبِرا", src: "حكمة عربية" },
-  { text: "45 دقيقة يومياً بتركيز حقيقي تهزم التشتت والحماس المؤقت.", src: "قاعدة Strong" }
-];
-
-const BASE_DAYS = [
-  { id: 1, week: 1, day: "اليوم 1 • السبت 26 ديسمبر", title: "الفرق الجوهري بين Workflows و Agents", type: "📄 مقال", source: "Anthropic Engineering", link: "https://www.anthropic.com/research/building-effective-agents", study: "قراءة مقدمة مقال Building Effective Agents (أول قسمين).", practice: "تحديد 3 مهام يومية في شغلك: أيهما Workflow وأيهما Agent؟", points: 10 },
-  { id: 2, week: 1, day: "اليوم 2 • الأحد 27 ديسمبر", title: "اللبنة الأساسية: Augmented LLM", type: "🖼️ رسم + مقال", source: "Anthropic Engineering", link: "https://www.anthropic.com/research/building-effective-agents", study: "فهم الرسم التوضيحي لـ Retrieval + Tools + Memory.", practice: "كتابة مسودة ملف AGENTS.md لمشاريع Boomi و T-SQL.", points: 10 },
-  { id: 3, week: 1, day: "اليوم 3 • الإثنين 28 ديسمبر", title: "نمط Prompt Chaining", type: "📄 مقال + ملخص", source: "Anthropic Engineering", link: "https://www.anthropic.com/research/building-effective-agents", study: "قراءة قسم Prompt Chaining و Routing في المقال.", practice: "تقسيم برومبت refactoring لـ T-SQL إلى خطوتين واضحتين.", points: 10 },
-  { id: 4, week: 1, day: "اليوم 4 • الثلاثاء 29 ديسمبر", title: "أنماط Parallelization و Orchestrator", type: "📄 مقال", source: "Anthropic Engineering", link: "https://www.anthropic.com/research/building-effective-agents", study: "قراءة باقي أنماط الـ Workflows في مقال Anthropic.", practice: "تحديث AGENTS.md بمعايير Error Logs في Zones Ramp.", points: 10 },
-  { id: 5, week: 1, day: "اليوم 5 • الأربعاء 30 ديسمبر", title: "مقدمة عملية في هندسة الأوامر", type: "🛠️ تطبيق", source: "Anthropic Docs", link: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview", study: "مراجعة قواعد الوضوح والفصل باستخدام XML/Markdown tags.", practice: "إعادة كتابة برومبت Groovy المتكرر لديك باستخدام هيكل ثابت.", points: 10 },
-  { id: 6, week: 1, day: "اليوم 6 • الخميس 31 ديسمبر", title: "تلخيص الأسبوع الأول بدون تشتت", type: "📝 ملخص", source: "ملاحظاتك الخاصة", link: "", study: "مراجعة ملف AGENTS.md والتأكد أنه مختصر وموفر للتوكنز.", practice: "تجربة AGENTS.md في مهمة حقيقية اليوم وقياس توفير الوقت.", points: 15 },
-  { id: 7, week: 1, day: "اليوم 7 • الجمعة 1 يناير", title: "مراجعة الجمعة وتثبيت العادة", type: "🧘 مراجعة", source: "تقييم أسبوعي", link: "", study: "لا تذاكر جديداً اليوم — راجع نقاطك وأكثر برومبت أفادك.", practice: "احذف أي أسلوب استهلك وقتك واستعد للأسبوع الثاني.", points: 15 },
-
-  { id: 8, week: 2, day: "اليوم 8", title: "مقدمة في Agentic AI و Tool Use", type: "🎥 فيديو", source: "DeepLearning.AI", link: "https://www.deeplearning.ai/short-courses/", study: "أول درس في دورة قصيرة عن Agentic AI / Function Calling.", practice: "حصر 3 أدوات أو إجراءات متكررة في شغلك اليومي.", points: 10 },
-  { id: 9, week: 2, day: "اليوم 9", title: "كيف يستدعي الـ AI الأدوات (Tools)", type: "🎥 فيديو", source: "DeepLearning.AI", link: "https://www.deeplearning.ai/short-courses/", study: "مشاهدة درس تصميم الـ Tool Definitions ووصفها بدقة.", practice: "كتابة وصف مهارة boomi-groovy-debugger (SKILL.md).", points: 10 },
-  { id: 10, week: 2, day: "اليوم 10", title: "تصميم مهارة مراجعة SQL", type: "🛠️ تطبيق", source: "Official Docs", link: "https://docs.anthropic.com/", study: "مراجعة أفضل ممارسات تقسيم التعليمات عند الطلب.", practice: "إنشاء مهارة tsql-prod-refactor لتحويل الـ Procedures لـ LEFT JOIN.", points: 10 },
-  { id: 11, week: 2, day: "اليوم 11", title: "تصميم مهارة Snowflake Upsert", type: "🛠️ تطبيق", source: "Snowflake Docs", link: "https://docs.snowflake.com/", study: "تحديد الحالات الحرجة في MERGE INTO (nulls/duplicates).", practice: "بناء قالب snowflake-upsert-architect متوافق مع Boomi.", points: 10 },
-  { id: 12, week: 2, day: "اليوم 12", title: "الربط مع RestAPI و JSON", type: "🎥 فيديو + كود", source: "DeepLearning.AI", link: "https://www.deeplearning.ai/short-courses/", study: "ملاحظة كيف يتعامل الـ Agent مع أخطاء الـ API.", practice: "اختبار المهارات على مثال خطأ RestAPI حقيقي.", points: 10 },
-  { id: 13, week: 2, day: "اليوم 13", title: "تنظيف وتقليص استهلاك التوكنز", type: "📝 ملخص", source: "ملاحظاتك", link: "", study: "اختصار أوصاف المهارات الثلاث لأقل عدد كلمات ممكن.", practice: "قياس فرق السرعة والدقة قبل وبعد استخدام المهارات.", points: 15 },
-  { id: 14, week: 2, day: "اليوم 14", title: "مراجعة الجمعة (الأسبوع الثاني)", type: "🧘 مراجعة", source: "تقييم أسبوعي", link: "", study: "تدوين أكثر مهارة وفرت عليك وقتاً هذا الأسبوع.", practice: "مزامنة التقدم مع GitHub (Push) وأخذ راحة ذهنية.", points: 15 },
-
-  { id: 15, week: 3, day: "اليوم 15", title: "نمط المراجعة الذاتية (Reflection)", type: "🎥 فيديو", source: "DeepLearning.AI", link: "https://www.deeplearning.ai/short-courses/", study: "فهم فكرة Producer vs Reviewer في الـ Agents.", practice: "إضافة خطوة 'راجع الكود كمهندس أمان وأداء' لبرومبت اليوم.", points: 10 },
-  { id: 16, week: 3, day: "اليوم 16", title: "تطبيق Reflection على Groovy", type: "🛠️ تطبيق", source: "Boomi Work", link: "", study: "مراجعة قائمة الأخطاء الشائعة في DDPs / DPPs.", practice: "جعل الـ AI يكتب سكربت Groovy ثم يراجعه بحثاً عن Hardcoded values.", points: 10 },
-  { id: 17, week: 3, day: "اليوم 17", title: "نمط التخطيط (Planning)", type: "🎥 فيديو", source: "DeepLearning.AI", link: "https://www.deeplearning.ai/short-courses/", study: "مشاهدة درس تقسيم المهمة المعقدة لخطوات قبل التنفيذ.", practice: "طلب خطة تنفيذ مرقمة من الـ AI قبل تعديل أي Stored Procedure.", points: 10 },
-  { id: 18, week: 3, day: "اليوم 18", title: "إدارة الذاكرة والسياق (Context)", type: "📄 مقال", source: "Anthropic Engineering", link: "https://www.anthropic.com/research/building-effective-agents", study: "متى تفتح محادثة جديدة لتجنب التشتت وهدر التوكنز.", practice: "تجربة تلخيص حالة مشكلة QC integrations في 5 أسطر.", points: 10 },
-  { id: 19, week: 3, day: "اليوم 19", title: "معالجة الأخطاء (Error Handling)", type: "🛠️ تطبيق", source: "Zones Ramp", link: "", study: "تحديد كيف يجب أن يرد الـ AI عندما يفشل الكود.", practice: "بناء حلقة تصحيح خطأ منظمة لرسائل الـ Error Logs.", points: 10 },
-  { id: 20, week: 3, day: "اليوم 20", title: "تجربة متكاملة على مهمة إنتاج", type: "🛠️ تطبيق", source: "عملك اليومي", link: "", study: "دمج التخطيط + التنفيذ + المراجعة الذاتية في جلسة واحدة.", practice: "توثيق النتيجة النهائية ومقارنتها بأسلوبك السابق.", points: 15 },
-  { id: 21, week: 3, day: "اليوم 21", title: "مراجعة الجمعة (الأسبوع الثالث)", type: "🧘 مراجعة", source: "تقييم أسبوعي", link: "", study: "تحديث قائمة نقاط القوة والمشاكل المتبقية.", practice: "مزامنة التقدم مع GitHub (Push).", points: 15 },
-
-  { id: 22, week: 4, day: "اليوم 22", title: "أساسيات تقييم الـ Agents (Evals)", type: "📄 مقال", source: "Anthropic Docs", link: "https://docs.anthropic.com/", study: "فهم كيف تقيس جودة مخرجات الـ AI بدون انطباعات عشوائية.", practice: "وضع 3 معايير نجاح واضحة لمهامك اليومية.", points: 10 },
-  { id: 23, week: 4, day: "اليوم 23", title: "تقليل الهلوسة والتحقق", type: "🛠️ تطبيق", source: "ملاحظاتك", link: "", study: "استخدام قواعد الإثبات المباشر ورفض التخمين.", practice: "اختبار القاعدة على استعلام T-SQL معقد.", points: 10 },
-  { id: 24, week: 4, day: "اليوم 24", title: "بناء سير عملك الشخصي الكامل", type: "🖼️ مخطط", source: "تطبيق شامل", link: "", study: "رسم خارطة عملك اليومية (Task -> Skill -> Review).", practice: "تجميع ملفات AGENTS.md و SKILL.md في مجلد واحد منظم.", points: 10 },
-  { id: 25, week: 4, day: "اليوم 25", title: "التوثيق والأتمتة المستدامة", type: "🛠️ تطبيق", source: "عملك اليومي", link: "", study: "تحويل القواعد الناجحة لقوالب سريعة النسخ.", practice: "حفظ ملخص نظامك داخل مستودع خاص بك.", points: 10 },
-  { id: 26, week: 4, day: "اليوم 26", title: "استكشاف الخطوة القادمة (MCP)", type: "📄 مقال", source: "Model Context Protocol", link: "https://modelcontextprotocol.io/", study: "قراءة فكرة MCP بشكل سريع بدون تعمق مرهق.", practice: "تدوين فكرة واحدة فقط لتطبيقها في الشهر الثاني.", points: 10 },
-  { id: 27, week: 4, day: "اليوم 27", title: "قياس الأثر الحقيقي للشهر", type: "📝 ملخص", source: "تقريرك الشهري", link: "", study: "كم ساعة وفرها لك هذا النظام خلال الشهر؟", practice: "إضافة مهام الشهر الثاني من زر (تمديد الخطة).", points: 15 },
-  { id: 28, week: 4, day: "اليوم 28", title: "احتفال الإنجاز ومراجعة الشهر", type: "🏆 إنجاز", source: "Strong", link: "", study: "الحمد لله على التوفيق والاستمرار.", practice: "مزامنة النسخة النهائية على GitHub (Push).", points: 20 }
-];
-
-const KEY = 'strong_roadmap_state_v2';
-let state = loadState();
-let filter = 'all';
-let qIdx = Math.floor(Math.random() * QUOTES.length);
-
-function loadState() {
-  try {
-    const r = localStorage.getItem(KEY);
-    if (r) return JSON.parse(r);
-  } catch (e) {}
-  return { completed: {}, notes: {}, customDays: [], lastSync: null };
-}
-function saveState() {
-  localStorage.setItem(KEY, JSON.stringify(state));
-  updateStats();
-}
-function allDays() { return [...BASE_DAYS, ...(state.customDays || [])]; }
-
-function renderQuote() {
-  const q = QUOTES[qIdx % QUOTES.length];
-  document.getElementById('quoteText').textContent = q.text;
-  document.getElementById('quoteSrc').textContent = q.src;
-}
-function nextQuote() { qIdx = (qIdx + 1) % QUOTES.length; renderQuote(); }
-
-function setFilter(f, btn) {
-  filter = f;
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  render();
-}
-function toggle(id) {
-  state.completed[id] = !state.completed[id];
-  saveState();
-  render();
-}
-function setNote(id, v) {
-  state.notes[id] = v;
-  saveState();
-}
-
-function updateStats() {
-  const list = allDays();
-  let pts = 0, max = 0, done = 0;
-  list.forEach(d => {
-    const p = Number(d.points) || 10;
-    max += p;
-    if (state.completed[d.id]) { pts += p; done++; }
-  });
-  const pct = list.length ? Math.round((done / list.length) * 100) : 0;
-  document.getElementById('statPoints').textContent = pts;
-  document.getElementById('statMaxPts').textContent = `من ${max} نقطة`;
-  document.getElementById('statDays').textContent = `${done} / ${list.length}`;
-  document.getElementById('statBar').style.width = `${pct}%`;
-  document.getElementById('statPct').textContent = `${pct}%`;
-
-  let rank = "البداية القوية 🌱";
-  if (pct >= 25) rank = "ثابت على الطريق 🔥";
-  if (pct >= 50) rank = "متقن ومتقدم ⚡";
-  if (pct >= 80) rank = "مستوى احترافي 🚀";
-  if (pct === 100) rank = "بطل Strong 🏆";
-  document.getElementById('statRank').textContent = rank;
-
-  const hasTok = !!localStorage.getItem('strong_gh_token');
-  document.getElementById('syncState').textContent = hasTok ? "متصل وجاهز ✅" : "محلي فقط";
-  if (state.lastSync) document.getElementById('syncTime').textContent = `آخر مزامنة: ${state.lastSync}`;
-}
-
-function render() {
-  const el = document.getElementById('roadmap');
-  const days = allDays().filter(d => filter === 'all' || String(d.week) === String(filter));
-  const groups = {};
-  days.forEach(d => {
-    const k = d.week;
-    if (!groups[k]) groups[k] = [];
-    groups[k].push(d);
-  });
-  const names = {
-    1: "الأسبوع الأول • الأساسيات وهندسة الأوامر",
-    2: "الأسبوع الثاني • الأدوات والمهارات (Tool Use & Skills)",
-    3: "الأسبوع الثالث • المراجعة الذاتية والتخطيط",
-    4: "الأسبوع الرابع • التقييم وبناء سير العمل الكامل",
-    extra: "مهام ومصادر ممتدة (تمديد الخطة)"
-  };
-
-  el.innerHTML = Object.keys(groups).map(k => {
-    const items = groups[k];
-    const done = items.filter(d => state.completed[d.id]).length;
-    return `
-      <section class="week-block">
-        <div class="week-head">
-          <h2>${names[k] || 'قسم إضافي'}</h2>
-          <span class="week-pill">${done} / ${items.length} مكتمل</span>
-        </div>
-        <div class="grid">
-          ${items.map(d => {
-            const ok = !!state.completed[d.id];
-            const n = (state.notes && state.notes[d.id]) || '';
-            return `
-              <article class="card ${ok ? 'completed' : ''}">
-                <div class="card-top">
-                  <div>
-                    <span class="day-chip">${d.day || 'مهمة إضافية'}</span>
-                    <h3 class="card-title">${d.title}</h3>
-                  </div>
-                  <span class="pts-chip">${d.points || 10} نقطة</span>
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/85 glass-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-white font-black text-xl">
+                    S
                 </div>
-                <div class="meta">
-                  <span class="type-tag">${d.type || 'مذاكرة'}</span>
-                  ${d.link ? `<a class="src-link" href="${d.link}" target="_blank">🔗 ${d.source || 'المصدر'}</a>` : `<span>📚 ${d.source || 'ذاتي'}</span>`}
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight flex items-center gap-2">
+                        <span>Strong</span>
+                        <span class="text-emerald-600 dark:text-emerald-400 text-sm font-bold hidden sm:inline">| سترونج</span>
+                    </h1>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-none">خارطة طريق إتقان Agentic AI (Boomi • SQL • Snowflake)</p>
                 </div>
-                <div class="slot"><b>📖 المذاكرة (20 دقيقة)</b>${d.study}</div>
-                <div class="slot practice"><b>🛠️ التطبيق العملي (25 دقيقة)</b>${d.practice}</div>
-                <textarea class="note" placeholder="ملاحظاتك أو خلاصة اليوم..." oninput="setNote('${d.id}', this.value)">${n}</textarea>
-                <label class="done-toggle">
-                  <input type="checkbox" ${ok ? 'checked' : ''} onchange="toggle('${d.id}')" />
-                  <span>${ok ? '✅ أحسنت! تم الإنجاز وكسب النقاط' : 'تحديد اليوم كمكتمل'}</span>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button onclick="openModal('addTaskModal')" title="إضافة مهمة أو مصدر جديد" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition shadow-md shadow-emerald-600/20">
+                    <i class="fa-solid fa-plus"></i>
+                    <span class="hidden md:inline">تمديد الخطة</span>
+                </button>
+                <button onclick="openGhModal()" title="مزامنة التقدم مع GitHub" class="px-2.5 sm:px-3 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                    <i class="fa-brands fa-github"></i>
+                    <span class="hidden md:inline">مزامنة</span>
+                </button>
+                <button onclick="openModal('publishModal')" title="دليل النشر على الإنترنت" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-globe"></i>
+                    <span class="hidden lg:inline">نشر الموقع</span>
+                </button>
+                <button onclick="exportData()" title="تصدير نسخة احتياطية JSON" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                    <i class="fa-solid fa-download"></i>
+                </button>
+                <label title="استيراد نسخة احتياطية JSON" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+                    <i class="fa-solid fa-upload"></i>
+                    <input type="file" id="importInput" accept=".json" class="hidden" onchange="importData(event)">
                 </label>
-              </article>
-            `;
-          }).join('')}
+                <button onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 transition">
+                    <i id="themeIcon" class="fa-solid fa-sun"></i>
+                </button>
+            </div>
         </div>
-      </section>
-    `;
-  }).join('');
-  updateStats();
-}
+    </header>
 
-function openModal(id) {
-  if (id === 'ghModal') {
-    document.getElementById('ghToken').value = localStorage.getItem('strong_gh_token') || '';
-    document.getElementById('ghStatus').textContent = '';
-  }
-  document.getElementById(id).style.display = 'flex';
-}
-function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-function addDay() {
-  const title = document.getElementById('cTitle').value.trim();
-  if (!title) return alert('اكتب عنوان المهمة أولاً');
-  if (!state.customDays) state.customDays = [];
-  state.customDays.push({
-    id: 'c_' + Date.now(),
-    week: document.getElementById('cWeek').value,
-    day: 'مهمة ممتدة',
-    title,
-    type: document.getElementById('cType').value.trim() || 'تطبيق',
-    source: document.getElementById('cSource').value.trim() || 'مصدر إضافي',
-    link: document.getElementById('cLink').value.trim(),
-    study: document.getElementById('cStudy').value.trim() || 'مراجعة المصدر.',
-    practice: document.getElementById('cPractice').value.trim() || 'تطبيق عملي.',
-    points: Number(document.getElementById('cPoints').value) || 10
-  });
-  saveState();
-  closeModal('addModal');
-  render();
-  document.getElementById('cTitle').value = '';
-  document.getElementById('cStudy').value = '';
-  document.getElementById('cPractice').value = '';
-}
+        <!-- Motivation Banner (Islamic & Arabic Wisdom) -->
+        <section class="relative overflow-hidden rounded-2xl bg-gradient-to-l from-emerald-900 via-slate-900 to-slate-900 text-white p-5 sm:p-6 shadow-xl border border-emerald-500/30">
+            <div class="absolute -left-10 -top-10 w-40 h-40 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+            <div class="absolute right-4 bottom-2 text-emerald-500/10 text-6xl pointer-events-none">
+                <i class="fa-solid fa-quote-right"></i>
+            </div>
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                        <i class="fa-solid fa-sparkles"></i> وقود الهمة اليومي
+                    </span>
+                    <p id="quoteText" class="text-base sm:text-xl font-bold leading-relaxed quote-fade text-emerald-50">
+                        «أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ»
+                    </p>
+                    <p id="quoteAuthor" class="text-xs sm:text-sm text-emerald-300/90 font-medium">
+                        — حديث شريف (متفق عليه)
+                    </p>
+                </div>
+                <button onclick="nextQuote()" class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-2 transition border border-white/10">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>حكمة أخرى</span>
+                </button>
+            </div>
+        </section>
 
-function exportJson() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `strong-backup-${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-}
-function importJson(e) {
-  const f = e.target.files[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = ev => {
-    try {
-      const d = JSON.parse(ev.target.result);
-      state = { completed: d.completed || {}, notes: d.notes || {}, customDays: d.customDays || [], lastSync: d.lastSync || null };
-      saveState(); render();
-      alert('تم استيراد النسخة بنجاح ✅');
-    } catch { alert('ملف غير صالح'); }
-  };
-  r.readAsText(f);
-}
+        <!-- Stats Dashboard Grid -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <!-- Total Points -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">مجموع النقاط</span>
+                    <span class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center">
+                        <i class="fa-solid fa-trophy"></i>
+                    </span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-1.5">
+                    <span id="statTotalPoints" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">0</span>
+                    <span class="text-xs text-amber-500 font-bold">نقطة</span>
+                </div>
+                <div class="mt-2 text-[11px] text-slate-500 dark:text-slate-400" id="statLevel">المستوى: مبتدئ واعد 🌱</div>
+            </div>
 
-function saveToken() {
-  const t = document.getElementById('ghToken').value.trim();
-  const s = document.getElementById('ghStatus');
-  if (!t) { s.textContent = '⚠️ أدخل التوكن أولاً.'; return; }
-  localStorage.setItem('strong_gh_token', t);
-  s.textContent = '✅ تم حفظ التوكن محلياً داخل متصفحك.';
-  updateStats();
-}
+            <!-- Streak Counter -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">أيام الالتزام</span>
+                    <span class="w-8 h-8 rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center">
+                        <i class="fa-solid fa-fire"></i>
+                    </span>
+                </div>
+                <div class="mt-3 flex items-baseline gap-1.5">
+                    <span id="statStreak" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">0</span>
+                    <span class="text-xs text-orange-500 font-bold">أيام مكتملة</span>
+                </div>
+                <div class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">استمر يومياً لتكبر السلسلة!</div>
+            </div>
 
-async function pushData() {
-  const token = localStorage.getItem('strong_gh_token');
-  const s = document.getElementById('ghStatus');
-  if (!token) { s.textContent = '⚠️ احفظ التوكن أولاً.'; return; }
-  s.textContent = '⏳ جاري رفع بياناتك إلى GitHub...';
-  const url = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
-  const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
-  try {
-    let sha;
-    const chk = await fetch(url, { headers });
-    if (chk.ok) sha = (await chk.json()).sha;
-    state.lastSync = new Date().toLocaleString('ar-EG');
-    saveState();
-    const content = btoa(unescape(encodeURIComponent(JSON.stringify(state, null, 2))));
-    const res = await fetch(url, {
-      method: 'PUT', headers,
-      body: JSON.stringify({ message: `Sync Strong - ${new Date().toISOString().slice(0,10)}`, content, branch: GH.branch, ...(sha && { sha }) })
-    });
-    s.textContent = res.ok ? '✅ تمت المزامنة مع data.json بنجاح!' : `❌ فشل الرفع (خطأ ${res.status}).`;
-  } catch { s.textContent = '❌ خطأ في الاتصال.'; }
-}
+            <!-- Monthly Progress -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">إنجاز الشهر الأول</span>
+                    <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </span>
+                </div>
+                <div class="mt-3 flex items-baseline justify-between">
+                    <span id="statMonthPercent" class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400">0%</span>
+                    <span id="statTasksDone" class="text-xs text-slate-500 dark:text-slate-400 font-bold">0/0 مهمة</span>
+                </div>
+                <div class="mt-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
+                    <div id="monthProgressBar" class="bg-gradient-to-l from-emerald-400 to-teal-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
 
-async function pullData() {
-  const token = localStorage.getItem('strong_gh_token');
-  const s = document.getElementById('ghStatus');
-  s.textContent = '⏳ جاري سحب البيانات من GitHub...';
-  const url = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
-  const headers = token ? { Authorization: `Bearer ${token}` } : {};
-  try {
-    const res = await fetch(url, { headers });
-    if (!res.ok) { s.textContent = '⚠️ لا يوجد ملف data.json بعد. اضغط رفع أولاً.'; return; }
-    const file = await res.json();
-    const d = JSON.parse(decodeURIComponent(escape(atob(file.content.replace(/\n/g, '')))));
-    state = { completed: d.completed || {}, notes: d.notes || {}, customDays: d.customDays || [], lastSync: d.lastSync || new Date().toLocaleString('ar-EG') };
-    saveState(); render();
-    s.textContent = '✅ تم سحب التقدم وتحديث الصفحة!';
-  } catch { s.textContent = '❌ خطأ أثناء السحب.'; }
-}
+            <!-- Trusted Sources Summary -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">المصادر المعتمدة</span>
+                    <span class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </span>
+                </div>
+                <div class="mt-2 space-y-1 text-[11px] font-semibold">
+                    <div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 truncate">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Anthropic Engineering Blog
+                    </div>
+                    <div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 truncate">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> DeepLearning.AI (Andrew Ng)
+                    </div>
+                    <div class="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 truncate">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> تطبيق عملي (Boomi/SQL/Snowflake)
+                    </div>
+                </div>
+            </div>
+        </section>
 
-renderQuote();
-render();
-</script>
+        <!-- View Filter Tabs & Week Selector -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-wrap items-center gap-1.5" id="viewTabs">
+                <button data-tab="all" onclick="setTab('all')" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald-600 text-white">
+                    الكل (الشهر الأول)
+                </button>
+                <button data-tab="daily" onclick="setTab('daily')" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    تركيز اليوم
+                </button>
+                <button data-tab="weekly" onclick="setTab('weekly')" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    ملخص الأسابيع
+                </button>
+                <button data-tab="monthly" onclick="setTab('monthly')" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    خارطة الأشهر (1-3)
+                </button>
+            </div>
+
+            <!-- Format Filter -->
+            <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold hidden sm:inline">تصفية بالشكل:</span>
+                <select id="formatFilter" onchange="renderRoadmap()" class="text-xs sm:text-sm font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <option value="all">جميع الأشكال</option>
+                    <option value="article">📄 مقال</option>
+                    <option value="video">🎥 فيديو</option>
+                    <option value="summary">📝 ملخص</option>
+                    <option value="diagram">📊 رسم توضيحي</option>
+                    <option value="lab">💻 تطبيق عملي</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Dynamic Roadmap Content Area -->
+        <section id="roadmapContainer" class="space-y-6"></section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-5 text-center text-xs text-slate-500 dark:text-slate-400 mt-10">
+        <p>تطبيق <strong class="text-emerald-600 dark:text-emerald-400">Strong | سترونج</strong> — جميع بياناتك وتقدمك يُحفظ تلقائياً في متصفحك (LocalStorage).</p>
+        <p class="mt-1">«وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ»</p>
+    </footer>
+
+    <!-- Modal: Add Custom Task / Extend Roadmap -->
+    <div id="addTaskModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-extrabold flex items-center gap-2">
+                    <i class="fa-solid fa-plus-circle text-emerald-500"></i>
+                    تمديد الخطة: إضافة مهمة / مصدر جديد
+                </h3>
+                <button onclick="closeModal('addTaskModal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAddTask(event)" class="p-5 space-y-4 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300">الأسبوع</label>
+                        <select id="newTaskWeek" class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="1">الأسبوع 1</option>
+                            <option value="2">الأسبوع 2</option>
+                            <option value="3">الأسبوع 3</option>
+                            <option value="4">الأسبوع 4</option>
+                            <option value="5">الأسبوع 5 (تمديد - شهر 2)</option>
+                            <option value="6">الأسبوع 6 (تمديد - شهر 2)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300">اليوم / التاريخ</label>
+                        <input type="text" id="newTaskDate" required placeholder="مثال: يوم إضافي - 25 يناير" class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300">عنوان اليوم / الهدف</label>
+                    <input type="text" id="newTaskTitle" required placeholder="مثال: بناء MCP Server بسيط لقراءة Schema" class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300">شكل المذاكرة</label>
+                        <select id="newTaskFormat" class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="article">📄 مقال</option>
+                            <option value="video">🎥 فيديو</option>
+                            <option value="summary">📝 ملخص</option>
+                            <option value="diagram">📊 رسم توضيحي</option>
+                            <option value="lab">💻 تطبيق عملي</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300">المصدر المعتمد</label>
+                        <input type="text" id="newTaskSource" required placeholder="مثال: MCP Official Docs" class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300">مهمة التطبيق العملي (25 دقيقة)</label>
+                    <textarea id="newTaskPractice" rows="2" required placeholder="صف التطبيق العملي في Boomi أو T-SQL أو Snowflake..." class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300">رابط المصدر (اختياري)</label>
+                    <input type="url" id="newTaskUrl" placeholder="https://..." class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('addTaskModal')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-lg shadow-emerald-600/20">إضافة للخطة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: How to Publish Online -->
+    <div id="publishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-extrabold flex items-center gap-2">
+                    <i class="fa-solid fa-globe text-amber-500"></i>
+                    دليل نشر موقع Strong مجاناً على الإنترنت
+                </h3>
+                <button onclick="closeModal('publishModal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-sm leading-relaxed">
+                <p class="text-slate-600 dark:text-slate-300">هذا التطبيق عبارة عن <strong>ملف HTML واحد فقط</strong>، مما يجعل نشره وزيارته من أي جهاز (موبايل أو لابتوب) أمراً يستغرق دقيقة واحدة مجاناً:</p>
+                
+                <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 space-y-1.5">
+                    <h4 class="font-bold text-emerald-700 dark:text-emerald-400"><i class="fa-solid fa-bolt"></i> الطريقة الأسرع: Netlify Drop (30 ثانية)</h4>
+                    <ol class="list-decimal list-inside text-xs sm:text-sm space-y-1 text-slate-700 dark:text-slate-300">
+                        <li>احفظ هذا الملف باسم <code>index.html</code> داخل مجلد.</li>
+                        <li>افتح موقع <strong>app.netlify.com/drop</strong>.</li>
+                        <li>اسحب المجلد وأفلته في الصفحة.</li>
+                        <li>ستحصل فوراً على رابط دائم (HTTPS) تفتحه من أي مكان!</li>
+                    </ol>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                    <h4 class="font-bold text-slate-800 dark:text-slate-200"><i class="fa-brands fa-github"></i> الطريقة الاحترافية: GitHub Pages</h4>
+                    <ol class="list-decimal list-inside text-xs sm:text-sm space-y-1 text-slate-700 dark:text-slate-300">
+                        <li>أنشئ Repository جديد على GitHub وسمّه <code>strong-roadmap</code>.</li>
+                        <li>ارفع ملف <code>index.html</code> بداخله.</li>
+                        <li>من Settings &gt; Pages، اختر الفرع <code>main</code> ثم Save.</li>
+                    </ol>
+                </div>
+
+                <p class="text-[11px] text-amber-600 dark:text-amber-400 bg-amber-500/10 p-2.5 rounded-lg">
+                    <i class="fa-solid fa-lightbulb"></i> <strong>نصيحة لنقل تقدمك بين الجوال واللابتوب:</strong> اضغط زر <strong>التصدير (Download)</strong> لتحميل ملف JSON، ثم زر <strong>الاستيراد (Upload)</strong> في الجهاز الآخر.
+                </p>
+
+                <div class="flex justify-end">
+                    <button onclick="closeModal('publishModal')" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">فهمت، ممتاز!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: GitHub Sync -->
+    <div id="ghSyncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <h3 class="text-base font-extrabold flex items-center gap-2">
+                    <i class="fa-brands fa-github text-sky-500 text-lg"></i>
+                    مزامنة التقدم مع GitHub
+                </h3>
+                <button onclick="closeModal('ghSyncModal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-sm">
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    المستودع: <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-sky-600 dark:text-sky-400 font-bold">Mohamednasr2028/strong-roadmap</code> (ملف <code>data.json</code>).<br>
+                    يُحفظ التوكن محلياً داخل متصفحك فقط ولا يُرفع أبداً إلى GitHub.
+                </p>
+                <div>
+                    <label class="block text-xs font-bold mb-1.5 text-slate-600 dark:text-slate-300">GitHub Personal Access Token</label>
+                    <input type="password" id="ghTokenInput" placeholder="github_pat_..." class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <button onclick="saveGhToken()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-key"></i> حفظ التوكن
+                    </button>
+                    <button onclick="pushToGitHub()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> رفع (Push)
+                    </button>
+                    <button onclick="pullFromGitHub()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-cloud-arrow-down"></i> سحب (Pull)
+                    </button>
+                </div>
+                <div id="ghSyncStatus" class="text-xs font-bold text-amber-600 dark:text-amber-400 min-h-[20px]"></div>
+                <div class="flex justify-end pt-1">
+                    <button onclick="closeModal('ghSyncModal')" class="px-5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs sm:text-sm">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-xl flex items-center gap-2 transition">
+        <i class="fa-solid fa-circle-check text-emerald-400 dark:text-white"></i>
+        <span id="toastMsg">تم الحفظ بنجاح</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. Quotes Database (Islamic & Classical Arabic Wisdom)
+        // ==========================================
+        const quotes = [
+            { text: "«أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ»", author: "— حديث شريف (متفق عليه)" },
+            { text: "«وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ»", author: "— سورة هود: 88" },
+            { text: "«احْرِصْ عَلَى مَا يَنْفَعُكَ، وَاسْتَعِنْ بِاللَّهِ وَلَا تَعْجَزْ»", author: "— حديث شريف (رواه مسلم)" },
+            { text: "«عَلَى قَدْرِ أَهْلِ العَزْمِ تَأْتِي العَزَائِمُ ۝ وَتَأْتِي عَلَى قَدْرِ الكِرَامِ المَكَارِمُ»", author: "— أبو الطيب المتنبي" },
+            { text: "«لَا تَحْسَبِ المَجْدَ تَمْرًا أَنْتَ آكِلُهُ ۝ لَنْ تَبْلُغَ المَجْدَ حَتَّى تَلْعَقَ الصَّبْرَا»", author: "— حكمة عربية مأثورة" },
+            { text: "«مَنْ جَدَّ وَجَدَ، وَمَنْ سَارَ عَلَى الدَّرْبِ وَصَلَ»", author: "— مثل عربي أصيل" },
+            { text: "«وَمَن يَتَهَيَّبْ صُعُودَ الجِبَالِ ۝ يَعِشْ أَبَدَ الدَّهْرِ بَيْنَ الحُفَرِ»", author: "— أبو القاسم الشابي" },
+            { text: "«يَا أَيُّهَا الإِنسَانُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدْحًا فَمُلَاقِيهِ»", author: "— سورة الانشقاق: 6" },
+            { text: "«قليلٌ دائمٌ خيرٌ من كثيرٍ منقطعٍ»", author: "— قاعدة الإتقان والاستمرار" },
+            { text: "«وَلَا تَطْلُبْ مِنَ الأَيَّامِ سَهْلًا ۝ فَعِنْدَ الصَّعْبِ تَتَّضِحُ الرِّجَالُ»", author: "— بيت شعر في الهمة" }
+        ];
+        let currentQuoteIndex = 0;
+
+        // ==========================================
+        // 2. Initial Full Curriculum (Month 1: 4 Weeks, 28 Days starting Dec 26, 2026)
+        // ==========================================
+        const formatLabels = {
+            article: { label: "مقال", icon: "fa-file-lines", color: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20" },
+            video:   { label: "فيديو", icon: "fa-circle-play", color: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20" },
+            summary: { label: "ملخص", icon: "fa-list-check", color: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20" },
+            diagram: { label: "رسم توضيحي", icon: "fa-diagram-project", color: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20" },
+            lab:     { label: "تطبيق عملي", icon: "fa-laptop-code", color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20" }
+        };
+
+        const defaultRoadmap = [
+            // WEEK 1
+            { id: "d1", week: 1, dayNum: 1, date: "السبت 26 ديسمبر 2026", title: "الفرق بين Workflow و Agent الحقيقي", format: "article", source: "Anthropic Engineering Blog", url: "https://www.anthropic.com/research/building-effective-agents", study: "قراءة الجزء الأول من مقال Building Effective Agents (التعريف الأساسي).", practice: "حدد 3 عمليات في Dell Boomi عندك: أيهما يكفيها Workflow ثابت وأيهما تستحق Agent؟", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d2", week: 1, dayNum: 2, date: "الأحد 27 ديسمبر 2026", title: "متى لا تستخدم Agentic AI؟", format: "summary", source: "Anthropic Engineering Blog", url: "https://www.anthropic.com/research/building-effective-agents", study: "تلخيص قاعدة البساطة (Start Simple) وتكلفة التوكنز والتعقيد.", practice: "مراجعة برومبت قديم تستخدمه في T-SQL واختصاره بنسبة 40% مع الحفاظ على الدقة.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d3", week: 1, dayNum: 3, date: "الإثنين 28 ديسمبر 2026", title: "أنماط تسلسل الأوامر (Prompt Chaining)", format: "diagram", source: "Anthropic Engineering Blog", url: "https://www.anthropic.com/research/building-effective-agents", study: "فهم رسم Prompt Chaining وكيفية تمرير المخرجات بين خطوات محددة.", practice: "صمّم سلسلة من 3 خطوات: قراءة خطأ RestAPI → تحديد السبب → توليد كود Groovy مصحح.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d4", week: 1, dayNum: 4, date: "الثلاثاء 29 ديسمبر 2026", title: "التوجيه الذكي (Routing Pattern)", format: "article", source: "Anthropic Engineering Blog", url: "https://www.anthropic.com/research/building-effective-agents", study: "قراءة قسم Routing وتصنيف المهام حسب الصعوبة.", practice: "طبّق تصنيفاً لمهامك اليومية بين: مهمة تنسيق سريعة ومهمة تصميم Snowflake MERGE INTO.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d5", week: 1, dayNum: 5, date: "الأربعاء 30 ديسمبر 2026", title: "بناء ملف القواعد الثابت AGENTS.md", format: "lab", source: "Official Docs / Custom Lab", url: "#", study: "تجهيز هيكل ملف قواعد يضم Tech Stack ومعايير الإنتاج.", practice: "اكتب ملف AGENTS.md فعلي لمشاريع Zones Ramp و CIM (معايير LEFT JOIN و DDP في Groovy).", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d6", week: 1, dayNum: 6, date: "الخميس 31 ديسمبر 2026", title: "التنفيذ المتوازي (Parallelization)", format: "diagram", source: "Anthropic Engineering Blog", url: "https://www.anthropic.com/research/building-effective-agents", study: "فهم نمط Sectioning & Voting في تنفيذ المهام بالتوازي.", practice: "ارسم على ورقة كيف تراجع Stored Procedure في آنٍ واحد من ناحية: الأداء، التنسيق، والأمان.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d7", week: 1, dayNum: 7, date: "الجمعة 1 يناير 2027", title: "مراجعة الأسبوع الأول وتصفية الطاقة", format: "summary", source: "تقييم ذاتي (Strong)", url: "#", study: "مراجعة ملاحظات الأسبوع الأول كاملة في 20 دقيقة.", practice: "سجّل أكثر Prompt وفر عليك وقتاً هذا الأسبوع واحذف أي تشتت غير مفيد.", doneStudy: false, donePractice: false, doneFocus: false },
+
+            // WEEK 2
+            { id: "d8", week: 2, dayNum: 8, date: "السبت 2 يناير 2027", title: "مدخل إلى أنماط Agentic AI الأربعة", format: "video", source: "DeepLearning.AI (Andrew Ng)", url: "https://www.deeplearning.ai/short-courses/", study: "مشاهدة مقدمة Andrew Ng حول Reflection, Tool Use, Planning, Multi-Agent.", practice: "اكتب مثالاً واحداً من بيئة عملك (Data Integration) لكل نمط من الأنماط الأربعة.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d9", week: 2, dayNum: 9, date: "الأحد 3 يناير 2027", title: "أساسيات استدعاء الأدوات (Tool Use)", format: "video", source: "DeepLearning.AI (Andrew Ng)", url: "https://www.deeplearning.ai/short-courses/", study: "فهم كيف يختار الـ LLM الأداة المناسبة ويمرر لها JSON Parameters.", practice: "عرّف 3 أدوات وهمية (JSON Schema) لقراءة Error Logs واختبار SQL Schema.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d10", week: 2, dayNum: 10, date: "الإثنين 4 يناير 2027", title: "تحويل المهام إلى Skills معيارية", format: "lab", source: "Official Docs / Custom Lab", url: "#", study: "مفهوم التحميل عند الحاجة (On-demand SKILL.md) لتوفير التوكنز.", practice: "أنشئ مهارة boomi-groovy-debugger للتحقق من غياب القيم الثابتة (Hardcoded values).", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d11", week: 2, dayNum: 11, date: "الثلاثاء 5 يناير 2027", title: "بناء مهارة إعادة هيكلة T-SQL", format: "lab", source: "Official Docs / Custom Lab", url: "#", study: "تصميم تعليمات صارمة لتحويل الكورسر/اللوب إلى Set-based LEFT JOIN.", practice: "اختبر مهارة tsql-prod-refactor على إجراء مخزن قديم وقارن النتيجة.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d12", week: 2, dayNum: 12, date: "الأربعاء 6 يناير 2027", title: "تصميم قوالب Snowflake Upsert", format: "lab", source: "Official Docs / Snowflake", url: "https://docs.snowflake.com/", study: "مراجعة معمارية MERGE INTO والـ Idempotency مع Staging GCS.", practice: "ابنِ مهارة snowflake-upsert-architect وأنتج قالب MERGE جاهز لجدول أبعاد.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d13", week: 2, dayNum: 13, date: "الخميس 7 يناير 2027", title: "تصميم واجهات الأدوات (ACI)", format: "article", source: "Anthropic Engineering Blog", url: "https://www.anthropic.com/research/building-effective-agents", study: "قراءة ملحق Prompt Engineering Your Tools (Agent-Computer Interface).", practice: "حسّن وصف إحدى مهاراتك الثلاث لتقليل احتمالية الخطأ عند استدعائها.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d14", week: 2, dayNum: 14, date: "الجمعة 8 يناير 2027", title: "مراجعة الأسبوع الثاني وبنك المهارات", format: "summary", source: "تقييم ذاتي (Strong)", url: "#", study: "مراجعة المهارات الثلاث التي بنيتها وتحديث AGENTS.md.", practice: "قس كم دقيقة وفرتها هذه المهارات في مهامك الأسبوعية الفعلية.", doneStudy: false, donePractice: false, doneFocus: false },
+
+            // WEEK 3
+            { id: "d15", week: 3, dayNum: 15, date: "السبت 9 يناير 2027", title: "نمط المراجعة الذاتية (Reflection)", format: "video", source: "DeepLearning.AI (Andrew Ng)", url: "https://www.deeplearning.ai/short-courses/", study: "فهم كيف يكتب النموذج مسودة ثم ينقدها لتحسين الجودة.", practice: "اطلب من الـ AI كتابة سكربت Groovy ثم مراجعته بدور 'مراجع أمان وأداء'.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d16", week: 3, dayNum: 16, date: "الأحد 10 يناير 2027", title: "Evaluator-Optimizer Workflow", format: "diagram", source: "Anthropic Engineering Blog", url: "https://www.anthropic.com/research/building-effective-agents", study: "رسم وتفصيل حلقة التقييم والتحسين المتكررة حتى اجتياز المعايير.", practice: "طبّق هذه الحلقة على تقرير RDLC أو استعلام T-SQL معقد قبل نقله لبيئة UAT.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d17", week: 3, dayNum: 17, date: "الإثنين 11 يناير 2027", title: "نمط التخطيط (Orchestrator-Workers)", format: "article", source: "Anthropic Engineering Blog", url: "https://www.anthropic.com/research/building-effective-agents", study: "كيف يقسّم المنسق (Orchestrator) مهمة كبيرة إلى مهام فرعية مرنة.", practice: "اطلب من الـ AI تقسيم مهمة Integration جديدة من الصفر إلى خطة تنفيذ من 5 مراحل.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d18", week: 3, dayNum: 18, date: "الثلاثاء 12 يناير 2027", title: "معالجة الأخطاء في الحلقات الذكية", format: "lab", source: "Official Docs / Custom Lab", url: "#", study: "كيفية تصميم Catch Blocks واضحة لإعطاء الـ Agent سياق الخطأ الحقيقي.", practice: "حسّن رسائل الخطأ في أحد سكربتات Boomi لتكون مقروءة للمطور وللـ AI معاً.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d19", week: 3, dayNum: 19, date: "الأربعاء 13 يناير 2027", title: "اختبار المراجعة الذاتية على مشروع حقيقي", format: "lab", source: "Official Docs / Custom Lab", url: "#", study: "جمع 3 أخطاء سابقة من سجل QC أو Zones Ramp.", practice: "مرر الأخطاء على نمط Reflection وقارن بين الحل الأول والحل بعد المراجعة.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d20", week: 3, dayNum: 20, date: "الخميس 14 يناير 2027", title: "التحكم في التوكنز ومنع الهلوسة", format: "summary", source: "DeepLearning.AI (Andrew Ng)", url: "https://www.deeplearning.ai/short-courses/", study: "تلخيص أفضل ممارسات تقليل السياق غير الضروري وتثبيت المخرجات.", practice: "طبّق قاعدة 'إخراج الكود أولاً بدون حشو' في جميع برومبتاتك اليوم.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d21", week: 3, dayNum: 21, date: "الجمعة 15 يناير 2027", title: "مراجعة الأسبوع الثالث", format: "summary", source: "تقييم ذاتي (Strong)", url: "#", study: "مراجعة جودة الكود الناتج من نمط Reflection.", practice: "دوّن 3 دروس مستفادة عن متى يخطئ الـ AI وكيف تصطاده مبكراً.", doneStudy: false, donePractice: false, doneFocus: false },
+
+            // WEEK 4
+            { id: "d22", week: 4, dayNum: 22, date: "السبت 16 يناير 2027", title: "أساسيات تقييم الـ Agents (Evals)", format: "video", source: "DeepLearning.AI (Andrew Ng)", url: "https://www.deeplearning.ai/short-courses/", study: "كيف نضع معايير قياس موضوعية بدل الحكم الانطباعي على أداء الـ Agent.", practice: "اكتب 5 اختبارات قبول (Checklist) لأي كود T-SQL أو Groovy يولّده الـ AI.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d23", week: 4, dayNum: 23, date: "الأحد 17 يناير 2027", title: "جمع كل الأنماط في Workflow واحد", format: "diagram", source: "Anthropic Engineering Blog", url: "https://www.anthropic.com/research/building-effective-agents", study: "رسم معمارية سير عملك الشخصي المتكامل (AGENTS + Skills + Reflection).", practice: "وثّق الرسم التوضيحي في ملفك الشخصي كدليل يومي ثابت.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d24", week: 4, dayNum: 24, date: "الإثنين 18 يناير 2027", title: "تطبيق عملي: حل مشكلة شاملة", format: "lab", source: "Official Docs / Custom Lab", url: "#", study: "اختيار مهمة شغل حقيقية معقدة (Boomi + SQL/Snowflake).", practice: "نفذها بالكامل باستخدام نظامك الجديد وسجل الوقت المستغرق.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d25", week: 4, dayNum: 25, date: "الثلاثاء 19 يناير 2027", title: "تحسين التكلفة والسرعة", format: "summary", source: "Anthropic Engineering Blog", url: "https://www.anthropic.com/research/building-effective-agents", study: "متى تستخدم نموذجاً سريعاً ورخيصاً ومتى تستدعي النموذج الأقوى.", practice: "صنف مهامك اليومية إلى مستويين: Fast Model vs Reasoning Model.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d26", week: 4, dayNum: 26, date: "الأربعاء 20 يناير 2027", title: "مراجعة شاملة لمكتبة البرومبتات", format: "lab", source: "Official Docs / Custom Lab", url: "#", study: "تنظيف وتنظيم كل ملفات القواعد والمهارات في مجلد واحد.", practice: "أضف أي مهمة جديدة اكتشفتها باستخدام زر 'تمديد الخطة'.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d27", week: 4, dayNum: 27, date: "الخميس 21 يناير 2027", title: "الاستعداد للشهر الثاني (MCP)", format: "article", source: "Anthropic / MCP Intro", url: "https://modelcontextprotocol.io/", study: "قراءة سريعة ومختصرة عن ما هو Model Context Protocol ولماذا يهم مهندسي البيانات.", practice: "تخيّل كيف سيربط MCP بيئة الـ AI بقواعد بياناتك الداخلية بأمان.", doneStudy: false, donePractice: false, doneFocus: false },
+            { id: "d28", week: 4, dayNum: 28, date: "الجمعة 22 يناير 2027", title: "حصاد الشهر الأول والاحتفال بالإنجاز 🎉", format: "summary", source: "تقييم ذاتي (Strong)", url: "#", study: "مراجعة إجمالي النقاط وسلسلة الالتزام ونسبة الإنجاز.", practice: "احفظ نسخة احتياطية (JSON) وحدد أهداف الشهر الثاني!", doneStudy: false, donePractice: false, doneFocus: false }
+        ];
+
+        const monthMilestones = [
+            { month: 1, title: "الشهر الأول: الأساسيات والمهارات اليومية (قيد التنفيذ)", status: "active", desc: "بناء AGENTS.md و SKILL.md، إتقان أنماط Anthropic و Andrew Ng الأساسية وتطبيقها مباشرة على Boomi و T-SQL و Snowflake." },
+            { month: 2, title: "الشهر الثاني: بروتوكول MCP وربط الأدوات الحية", status: "upcoming", desc: "ربط النماذج بقواعد البيانات وواجهات APIs بشكل آمن باستخدام Model Context Protocol وبناء تقييمات آلية (Automated Evals)." },
+            { month: 3, title: "الشهر الثالث: أنظمة Multi-Agent والأتمتة المتقدمة", status: "upcoming", desc: "تصميم وكلاء متعددين (Orchestrator + Specialist Agents) لإدارة مراقبة التكاملات، تحليل السجلات، واقتراح إصلاحات فورية." }
+        ];
+
+        const STORAGE_KEY = "strong_agentic_ai_roadmap_v1";
+        let roadmapData = [];
+        let currentTab = "all";
+
+        // ==========================================
+        // 3. Persistence & Initialization
+        // ==========================================
+        function loadData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    roadmapData = JSON.parse(saved);
+                } catch (e) {
+                    roadmapData = JSON.parse(JSON.stringify(defaultRoadmap));
+                }
+            } else {
+                roadmapData = JSON.parse(JSON.stringify(defaultRoadmap));
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(roadmapData));
+            updateStats();
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem("strong_theme") || "dark";
+            const html = document.documentElement;
+            const icon = document.getElementById("themeIcon");
+            if (savedTheme === "dark") {
+                html.classList.add("dark");
+                icon.className = "fa-solid fa-sun";
+            } else {
+                html.classList.remove("dark");
+                icon.className = "fa-solid fa-moon";
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById("themeIcon");
+            if (html.classList.contains("dark")) {
+                html.classList.remove("dark");
+                localStorage.setItem("strong_theme", "light");
+                icon.className = "fa-solid fa-moon";
+            } else {
+                html.classList.add("dark");
+                localStorage.setItem("strong_theme", "dark");
+                icon.className = "fa-solid fa-sun";
+            }
+        }
+
+        // ==========================================
+        // 4. Quotes Rotation
+        // ==========================================
+        function nextQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+            const qText = document.getElementById("quoteText");
+            const qAuthor = document.getElementById("quoteAuthor");
+            qText.classList.remove("quote-fade");
+            void qText.offsetWidth; // trigger reflow
+            qText.textContent = quotes[currentQuoteIndex].text;
+            qAuthor.textContent = quotes[currentQuoteIndex].author;
+            qText.classList.add("quote-fade");
+        }
+
+        // ==========================================
+        // 5. Points, Streak & Progress Calculations
+        // ==========================================
+        function getDayPoints(day) {
+            return (day.doneStudy ? 10 : 0) + (day.donePractice ? 15 : 0) + (day.doneFocus ? 5 : 0);
+        }
+
+        function updateStats() {
+            let totalPoints = 0;
+            let totalChecks = 0;
+            let doneChecks = 0;
+            let completedDays = 0;
+
+            roadmapData.forEach(d => {
+                totalPoints += getDayPoints(d);
+                totalChecks += 3;
+                if (d.doneStudy) doneChecks++;
+                if (d.donePractice) doneChecks++;
+                if (d.doneFocus) doneChecks++;
+                if (d.doneStudy && d.donePractice && d.doneFocus) completedDays++;
+            });
+
+            const percent = totalChecks > 0 ? Math.round((doneChecks / totalChecks) * 100) : 0;
+
+            document.getElementById("statTotalPoints").textContent = totalPoints;
+            document.getElementById("statStreak").textContent = completedDays;
+            document.getElementById("statMonthPercent").textContent = percent + "%";
+            document.getElementById("statTasksDone").textContent = `${doneChecks}/${totalChecks} مهمة`;
+            document.getElementById("monthProgressBar").style.width = `${percent}%`;
+
+            // Level badge
+            let level = "المستوى: مبتدئ واعد 🌱";
+            if (totalPoints >= 600) level = "المستوى: مهندس Agentic محترف 🏆";
+            else if (totalPoints >= 350) level = "المستوى: مطبّق متقدم ⚡";
+            else if (totalPoints >= 150) level = "المستوى: منضبط ومستمر 🔥";
+            document.getElementById("statLevel").textContent = level;
+        }
+
+        // ==========================================
+        // 6. Toggle Task Checkboxes
+        // ==========================================
+        function toggleCheck(dayId, field) {
+            const item = roadmapData.find(d => d.id === dayId);
+            if (!item) return;
+            item[field] = !item[field];
+            saveData();
+            renderRoadmap();
+        }
+
+        // ==========================================
+        // 7. Rendering Logic
+        // ==========================================
+        function setTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.className = "tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald-600 text-white shadow-sm";
+                } else {
+                    btn.className = "tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+                }
+            });
+            renderRoadmap();
+        }
+
+        function renderDayCard(day) {
+            const fmt = formatLabels[day.format] || formatLabels.article;
+            const pts = getDayPoints(day);
+            const isComplete = pts === 30;
+            const urlHtml = day.url && day.url !== "#" 
+                ? `<a href="${day.url}" target="_blank" rel="noopener" class="text-emerald-600 dark:text-emerald-400 hover:underline font-bold flex items-center gap-1"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> فتح المصدر</a>`
+                : `<span class="text-slate-400 text-[11px]">مهمة تطبيقية خاصة</span>`;
+
+            return `
+                <article class="rounded-2xl bg-white dark:bg-slate-900 border ${isComplete ? 'border-emerald-500/60 shadow-emerald-500/5' : 'border-slate-200 dark:border-slate-800'} p-4 sm:p-5 shadow-sm transition hover:border-emerald-500/40">
+                    <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-extrabold">اليوم ${day.dayNum}</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold">${day.date}</span>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[11px] font-bold ${fmt.color}">
+                                    <i class="fa-solid ${fmt.icon}"></i> ${fmt.label}
+                                </span>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white ${isComplete ? 'line-through decoration-emerald-500/60 opacity-85' : ''}">
+                                ${day.title}
+                            </h4>
+                        </div>
+                        <div class="flex items-center gap-1.5 px-3 py-1 rounded-xl ${isComplete ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-amber-500/10 text-amber-600 dark:text-amber-400'} font-black text-xs">
+                            <i class="fa-solid ${isComplete ? 'fa-circle-check' : 'fa-star'}"></i>
+                            <span>${pts}/30</span>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                        <span class="font-semibold"><i class="fa-solid fa-book-open text-emerald-500 ml-1"></i> المصدر: <strong class="text-slate-700 dark:text-slate-200">${day.source}</strong></span>
+                        ${urlHtml}
+                    </div>
+
+                    <!-- Checkboxes Tasks -->
+                    <div class="space-y-2.5">
+                        <label class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition">
+                            <input type="checkbox" ${day.doneStudy ? 'checked' : ''} onchange="toggleCheck('${day.id}', 'doneStudy')" class="checkbox-pop mt-0.5 w-4 h-4 accent-emerald-600 rounded">
+                            <div class="flex-1 text-xs sm:text-sm">
+                                <span class="font-bold text-slate-800 dark:text-slate-200">المذاكرة (20 د):</span>
+                                <span class="text-slate-600 dark:text-slate-400"> ${day.study}</span>
+                            </div>
+                            <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0">+10</span>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition">
+                            <input type="checkbox" ${day.donePractice ? 'checked' : ''} onchange="toggleCheck('${day.id}', 'donePractice')" class="checkbox-pop mt-0.5 w-4 h-4 accent-emerald-600 rounded">
+                            <div class="flex-1 text-xs sm:text-sm">
+                                <span class="font-bold text-slate-800 dark:text-slate-200">التطبيق العملي (25 د):</span>
+                                <span class="text-slate-600 dark:text-slate-400"> ${day.practice}</span>
+                            </div>
+                            <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0">+15</span>
+                        </label>
+
+                        <label class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition">
+                            <input type="checkbox" ${day.doneFocus ? 'checked' : ''} onchange="toggleCheck('${day.id}', 'doneFocus')" class="checkbox-pop w-4 h-4 accent-amber-500 rounded">
+                            <span class="flex-1 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">انضباط بدون تشتت (لم أفتح أي مصدر خارج الخطة اليوم)</span>
+                            <span class="text-[11px] font-bold text-amber-500 shrink-0">+5</span>
+                        </label>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderRoadmap() {
+            const container = document.getElementById("roadmapContainer");
+            const formatFilter = document.getElementById("formatFilter").value;
+
+            let filtered = roadmapData;
+            if (formatFilter !== "all") {
+                filtered = roadmapData.filter(d => d.format === formatFilter);
+            }
+
+            if (currentTab === "monthly") {
+                container.innerHTML = `
+                    <div class="grid gap-4 md:grid-cols-3">
+                        ${monthMilestones.map(m => `
+                            <div class="rounded-2xl p-5 border ${m.status === 'active' ? 'bg-white dark:bg-slate-900 border-emerald-500/50 shadow-lg shadow-emerald-500/5' : 'bg-slate-50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800'} space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full text-xs font-extrabold ${m.status === 'active' ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-slate-200 dark:bg-slate-800 text-slate-500'}">
+                                        ${m.status === 'active' ? 'قيد التنفيذ' : 'قادم / قابل للتمديد'}
+                                    </span>
+                                    <i class="fa-solid ${m.status === 'active' ? 'fa-rocket text-emerald-500' : 'fa-lock text-slate-400'}"></i>
+                                </div>
+                                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">${m.title}</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${m.desc}</p>
+                                ${m.status === 'active' ? `<button onclick="setTab('all')" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">عرض جدول الأيام ←</button>` : `<button onclick="openModal('addTaskModal')" class="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline">+ إضافة مهام لهذا الشهر</button>`}
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+                return;
+            }
+
+            if (currentTab === "weekly") {
+                const weeks = [...new Set(roadmapData.map(d => d.week))].sort((a, b) => a - b);
+                container.innerHTML = `
+                    <div class="grid gap-4 md:grid-cols-2">
+                        ${weeks.map(w => {
+                            const days = roadmapData.filter(d => d.week === w);
+                            const maxPts = days.length * 30;
+                            const pts = days.reduce((sum, d) => sum + getDayPoints(d), 0);
+                            const pct = maxPts > 0 ? Math.round((pts / maxPts) * 100) : 0;
+                            return `
+                                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-sm">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="text-lg font-extrabold">الأسبوع ${w}</h3>
+                                        <span class="text-sm font-black text-emerald-600 dark:text-emerald-400">${pct}%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                                        <div class="bg-gradient-to-l from-emerald-400 to-teal-600 h-2.5 rounded-full transition-all duration-500" style="width:${pct}%"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-semibold">
+                                        <span>${days.length} أيام</span>
+                                        <span>${pts} / ${maxPts} نقطة</span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+                `;
+                return;
+            }
+
+            if (currentTab === "daily") {
+                // Show first incomplete day as today's focus
+                const focusDay = filtered.find(d => getDayPoints(d) < 30) || filtered[0];
+                if (!focusDay) {
+                    container.innerHTML = `<div class="text-center py-12 text-slate-500">لا توجد مهام مطابقة للتصفية الحالية.</div>`;
+                    return;
+                }
+                container.innerHTML = `
+                    <div class="max-w-2xl mx-auto space-y-3">
+                        <div class="flex items-center gap-2 text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
+                            <i class="fa-solid fa-bullseye"></i> مهمة التركيز الحالية
+                        </div>
+                        ${renderDayCard(focusDay)}
+                    </div>
+                `;
+                return;
+            }
+
+            // Default: All grouped by week
+            const weeks = [...new Set(filtered.map(d => d.week))].sort((a, b) => a - b);
+            if (weeks.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-slate-500">لا توجد مهام مطابقة للتصفية الحالية.</div>`;
+                return;
+            }
+
+            container.innerHTML = weeks.map(w => {
+                const days = filtered.filter(d => d.week === w);
+                const weekNames = {
+                    1: "الأسبوع 1: الأساسيات وهندسة الأوامر (بدون تعقيد)",
+                    2: "الأسبوع 2: استخدام الأدوات والمهارات (Tool Use & Skills)",
+                    3: "الأسبوع 3: المراجعة الذاتية والتخطيط (Reflection & Planning)",
+                    4: "الأسبوع 4: التقييم وبناء سير عملك المتكامل (Evals & Synthesis)"
+                };
+                return `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+                            <h2 class="text-base sm:text-lg font-black text-slate-800 dark:text-white flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                ${weekNames[w] || `الأسبوع ${w} (تمديد مخصص)`}
+                            </h2>
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">${days.length} أيام</span>
+                        </div>
+                        <div class="grid gap-4 md:grid-cols-2">
+                            ${days.map(renderDayCard).join("")}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // ==========================================
+        // 8. Modals & Custom Task Extension
+        // ==========================================
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove("hidden");
+            el.classList.add("flex");
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add("hidden");
+            el.classList.remove("flex");
+        }
+
+        function handleAddTask(e) {
+            e.preventDefault();
+            const week = parseInt(document.getElementById("newTaskWeek").value, 10);
+            const date = document.getElementById("newTaskDate").value.trim();
+            const title = document.getElementById("newTaskTitle").value.trim();
+            const format = document.getElementById("newTaskFormat").value;
+            const source = document.getElementById("newTaskSource").value.trim();
+            const practice = document.getElementById("newTaskPractice").value.trim();
+            const url = document.getElementById("newTaskUrl").value.trim() || "#";
+
+            const newDay = {
+                id: "custom_" + Date.now(),
+                week,
+                dayNum: roadmapData.length + 1,
+                date,
+                title,
+                format,
+                source,
+                url,
+                study: `مراجعة المصدر المعتمد: ${source}.`,
+                practice,
+                doneStudy: false,
+                donePractice: false,
+                doneFocus: false
+            };
+
+            roadmapData.push(newDay);
+            saveData();
+            renderRoadmap();
+            closeModal("addTaskModal");
+            e.target.reset();
+            showToast("تمت إضافة المهمة الجديدة إلى خطة Strong بنجاح!");
+        }
+
+        // ==========================================
+        // 9. Export / Import Backup (JSON)
+        // ==========================================
+        function exportData() {
+            const blob = new Blob([JSON.stringify(roadmapData, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `strong-roadmap-backup-${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("تم تحميل النسخة الاحتياطية بنجاح!");
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        roadmapData = parsed;
+                        saveData();
+                        renderRoadmap();
+                        showToast("تم استيراد بياناتك بنجاح!");
+                    } else {
+                        showToast("ملف JSON غير صالح.");
+                    }
+                } catch (err) {
+                    showToast("حدث خطأ أثناء قراءة الملف.");
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = "";
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.add("hidden"), 3000);
+        }
+
+        // ==========================================
+        // 10. GitHub Direct Sync (Push / Pull via data.json)
+        // ==========================================
+        const GH_CONFIG = {
+            owner: 'Mohamednasr2028',
+            repo: 'strong-roadmap',
+            path: 'data.json',
+            branch: 'main'
+        };
+
+        function openGhModal() {
+            document.getElementById('ghTokenInput').value = localStorage.getItem('strong_gh_token') || '';
+            document.getElementById('ghSyncStatus').textContent = '';
+            openModal('ghSyncModal');
+        }
+
+        function saveGhToken() {
+            const token = document.getElementById('ghTokenInput').value.trim();
+            const status = document.getElementById('ghSyncStatus');
+            if (!token) {
+                status.textContent = '⚠️ أدخل التوكن أولاً.';
+                return;
+            }
+            localStorage.setItem('strong_gh_token', token);
+            status.textContent = '✅ تم حفظ التوكن محلياً داخل متصفحك فقط.';
+            showToast('تم حفظ GitHub Token محلياً!');
+        }
+
+        async function pushToGitHub() {
+            const token = localStorage.getItem('strong_gh_token');
+            const status = document.getElementById('ghSyncStatus');
+            if (!token) {
+                status.textContent = '⚠️ احفظ التوكن أولاً.';
+                return;
+            }
+            status.textContent = '⏳ جاري رفع بياناتك إلى GitHub...';
+            const apiUrl = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/${GH_CONFIG.path}`;
+            const headers = {
+                Authorization: `Bearer ${token}`,
+                Accept: 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            };
+            try {
+                let sha = undefined;
+                const checkRes = await fetch(apiUrl, { headers });
+                if (checkRes.ok) {
+                    const existing = await checkRes.json();
+                    sha = existing.sha;
+                }
+                const jsonStr = JSON.stringify(roadmapData, null, 2);
+                const contentBase64 = btoa(unescape(encodeURIComponent(jsonStr)));
+                const res = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify({
+                        message: `Sync Strong progress - ${new Date().toISOString().slice(0, 10)}`,
+                        content: contentBase64,
+                        branch: GH_CONFIG.branch,
+                        ...(sha && { sha })
+                    })
+                });
+                if (res.ok) {
+                    status.textContent = '✅ تم رفع وتحديث data.json في مستودعك بنجاح!';
+                    showToast('تمت المزامنة مع GitHub بنجاح!');
+                } else {
+                    status.textContent = `❌ فشل الرفع (خطأ ${res.status}). تأكد من صلاحية Contents: Read and write للتوكن.`;
+                }
+            } catch (err) {
+                status.textContent = '❌ حدث خطأ في الاتصال بـ GitHub.';
+            }
+        }
+
+        async function pullFromGitHub() {
+            const token = localStorage.getItem('strong_gh_token');
+            const status = document.getElementById('ghSyncStatus');
+            status.textContent = '⏳ جاري سحب أحدث نسخة من GitHub...';
+            const apiUrl = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/${GH_CONFIG.path}`;
+            const headers = token ? { Authorization: `Bearer ${token}` } : {};
+            try {
+                const res = await fetch(apiUrl, { headers });
+                if (!res.ok) {
+                    status.textContent = '⚠️ لم يتم العثور على ملف data.json بعد في المستودع. اضغط رفع (Push) أولاً.';
+                    return;
+                }
+                const file = await res.json();
+                const decoded = decodeURIComponent(escape(atob(file.content.replace(/\n/g, ''))));
+                const parsed = JSON.parse(decoded);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    roadmapData = parsed;
+                    saveData();
+                    renderRoadmap();
+                    status.textContent = '✅ تم سحب التقدم وتحديث الصفحة بنجاح!';
+                    showToast('تم سحب آخر تقدم من GitHub!');
+                } else {
+                    status.textContent = '⚠️ صيغة ملف data.json غير متوقعة.';
+                }
+            } catch (err) {
+                status.textContent = '❌ حدث خطأ أثناء السحب من GitHub.';
+            }
+        }
+
+        // Boot App
+        window.onload = function() {
+            initTheme();
+            loadData();
+            updateStats();
+            renderRoadmap();
+        };
+    </script>
 </body>
 </html>
