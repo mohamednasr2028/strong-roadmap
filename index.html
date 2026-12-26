@@ -3,371 +3,479 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Strong | سترونج — خارطة تعلم Agentic AI</title>
+  <title>Strong | سترونج — خارطة إتقان Agentic AI</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0b1120" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #273549;
-      --border: #334155;
-      --text: #f8fafc;
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at top right, rgba(56,189,248,0.12), transparent 45%),
+                 radial-gradient(circle at bottom left, rgba(16,185,129,0.08), transparent 40%),
+                 #0b1120;
+      --card: rgba(17, 24, 39, 0.85);
+      --card-solid: #111827;
+      --card-hover: rgba(30, 41, 59, 0.9);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --text: #f1f5f9;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
+      --primary: #38bdf8;
+      --primary-deep: #0284c7;
+      --emerald: #10b981;
+      --amber: #f59e0b;
       --gold: #fbbf24;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
     }
-    * { box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
+
+    * { box-sizing: border-box; font-family: 'Tajawal', system-ui, sans-serif; }
+
     body {
       margin: 0;
-      background: var(--bg);
+      background: var(--bg-grad);
+      background-attachment: fixed;
       color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 60px;
+      line-height: 1.65;
+      min-height: 100vh;
+      padding-bottom: 70px;
     }
-    .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0c4a6e 100%);
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    /* Hero / Header */
+    .hero {
+      padding: 28px 0 22px;
       border-bottom: 1px solid var(--border);
-      padding: 20px 0;
+      background: rgba(11, 17, 32, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 50;
     }
-    .header-inner {
+    .hero-top {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 14px;
     }
-    .brand h1 { margin: 0; font-size: 1.6rem; font-weight: 800; color: #fff; }
-    .brand h1 span { color: var(--accent); }
-    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
-    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    button, .btn {
-      background: var(--surface-2);
+    .logo-group { display: flex; align-items: center; gap: 12px; }
+    .logo-mark {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 1.3rem; color: #fff;
+      box-shadow: 0 6px 20px rgba(2,132,199,0.4);
+    }
+    .logo-text h1 { margin: 0; font-size: 1.45rem; font-weight: 900; letter-spacing: 0.3px; }
+    .logo-text h1 span { color: var(--primary); }
+    .logo-text p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      background: rgba(30, 41, 59, 0.85);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
+      padding: 9px 14px;
+      border-radius: 12px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.85rem;
-      transition: 0.2s;
+      transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    button:hover { border-color: var(--accent); }
-    .btn-primary { background: var(--accent-dark); border-color: var(--accent); color: #fff; }
-    .btn-success { background: #059669; border-color: var(--success); color: #fff; }
-    .btn-warning { background: #d97706; border-color: var(--warning); color: #fff; }
-    .btn-gh { background: #0f172a; border-color: var(--accent); color: var(--accent); }
-    .quote-card {
-      background: linear-gradient(135deg, rgba(251,191,36,0.12), rgba(56,189,248,0.08));
-      border: 1px solid rgba(251,191,36,0.35);
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin: 18px 0;
+    button:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border: none; color: #fff;
+      box-shadow: 0 4px 14px rgba(14,165,233,0.3);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border: none; color: #fff;
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      border: none; color: #0f172a;
+    }
+    .btn-gh {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--primary);
+    }
+
+    /* Quote Banner */
+    .quote-banner {
+      margin: 22px 0;
+      padding: 20px 22px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.09), rgba(56, 189, 248, 0.07));
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      box-shadow: var(--shadow);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
       flex-wrap: wrap;
     }
-    .quote-text { font-size: 1.05rem; font-weight: 700; color: var(--gold); margin: 0; }
-    .quote-source { font-size: 0.82rem; color: var(--muted); margin: 4px 0 0; }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-    .stat-label { font-size: 0.8rem; color: var(--muted); }
-    .stat-val { font-size: 1.5rem; font-weight: 800; color: #fff; margin: 4px 0; }
-    .progress-bar {
-      height: 8px;
-      background: var(--bg);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--success)); width: 0%; transition: width 0.3s; }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 16px 0;
-      align-items: center;
-    }
-    .filter-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
-    .week-section { margin-bottom: 24px; }
-    .week-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--accent);
-      border-right: 4px solid var(--accent);
-      padding-right: 10px;
-      margin: 18px 0 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .days-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 14px;
-    }
-    .day-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      transition: 0.2s;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .day-card.done { border-color: var(--success); background: rgba(16,185,129,0.06); }
-    .day-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .day-badge {
-      background: var(--surface-2);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 8px;
-    }
-    .pts-badge {
-      background: rgba(251,191,36,0.15);
+    .quote-content { max-width: 780px; }
+    .quote-label {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 800;
       color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 8px;
+      background: rgba(251,191,36,0.14);
+      padding: 2px 10px; border-radius: 99px;
+      margin-bottom: 6px;
     }
-    .day-title { font-size: 1rem; font-weight: 700; margin: 4px 0 0; color: #fff; }
-    .meta-row { font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag {
-      background: rgba(56,189,248,0.12);
-      color: var(--accent);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
+    .quote-text { margin: 0; font-size: 1.15rem; font-weight: 800; color: #fef3c7; }
+    .quote-src { margin: 4px 0 0; font-size: 0.82rem; color: var(--muted); }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
     }
-    .task-box {
-      background: var(--bg);
+    .stat {
+      background: var(--card);
       border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .stat-title { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+    .stat-num { font-size: 1.85rem; font-weight: 900; color: #fff; margin: 4px 0 2px; line-height: 1.2; }
+    .stat-sub { font-size: 0.8rem; color: var(--muted); }
+    .bar {
+      height: 9px; border-radius: 99px;
+      background: rgba(15, 23, 42, 0.9);
+      overflow: hidden; margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #10b981);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    /* Week Tabs */
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 20px;
+      padding: 6px;
+      background: rgba(17, 24, 39, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 16px;
       border-radius: 10px;
-      padding: 10px 12px;
+      font-weight: 700;
       font-size: 0.85rem;
     }
-    .task-box strong { color: var(--accent); display: block; margin-bottom: 2px; }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding-top: 6px;
-      border-top: 1px solid var(--border);
+    .tab:hover { color: #fff; transform: none; }
+    .tab.active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(2,132,199,0.35);
     }
-    .check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--success); cursor: pointer; }
-    .notes-input {
-      width: 100%;
-      background: var(--bg);
+
+    /* Week Header & Grid */
+    .week-block { margin-bottom: 30px; }
+    .week-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .week-head h2 { margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+    .week-pill {
+      font-size: 0.8rem; font-weight: 700;
+      background: rgba(56,189,248,0.12);
+      color: var(--primary);
+      padding: 4px 12px; border-radius: 99px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
       border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 12px;
+      transition: all 0.2s ease;
+    }
+    .card:hover { border-color: var(--border-strong); background: var(--card-hover); }
+    .card.completed {
+      border-color: rgba(16,185,129,0.55);
+      background: linear-gradient(180deg, rgba(16,185,129,0.09), rgba(17,24,39,0.9));
+    }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .day-chip {
+      font-size: 0.76rem; font-weight: 700;
+      color: var(--primary);
+      background: rgba(56,189,248,0.12);
+      padding: 3px 10px; border-radius: 99px;
+    }
+    .pts-chip {
+      font-size: 0.76rem; font-weight: 800;
+      color: var(--gold);
+      background: rgba(251,191,36,0.14);
+      padding: 3px 10px; border-radius: 99px;
+      white-space: nowrap;
+    }
+    .card-title { margin: 8px 0 0; font-size: 1.05rem; font-weight: 800; color: #fff; }
+
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--muted); }
+    .type-tag {
+      background: rgba(148,163,184,0.14);
+      color: #e2e8f0;
+      padding: 2px 9px; border-radius: 8px; font-weight: 700;
+    }
+    .src-link { color: var(--primary); text-decoration: none; font-weight: 700; }
+    .src-link:hover { text-decoration: underline; }
+
+    .slot {
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.87rem;
+      color: #e2e8f0;
+    }
+    .slot b { display: block; font-size: 0.78rem; color: var(--primary); margin-bottom: 2px; }
+    .slot.practice b { color: var(--emerald); }
+
+    .note {
+      width: 100%;
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       color: var(--text);
-      border-radius: 8px;
-      padding: 7px 10px;
+      padding: 8px 10px;
       font-size: 0.82rem;
       resize: vertical;
-      min-height: 40px;
+      min-height: 38px;
     }
-    .source-link { color: var(--accent); text-decoration: none; font-size: 0.82rem; font-weight: 600; }
-    .source-link:hover { text-decoration: underline; }
-    .modal-overlay {
+    .note:focus { outline: none; border-color: var(--primary); }
+
+    .done-toggle {
+      display: flex; align-items: center; gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.88rem; font-weight: 700;
+      color: #cbd5e1;
+      user-select: none;
+    }
+    .done-toggle input { width: 19px; height: 19px; accent-color: var(--emerald); cursor: pointer; }
+    .card.completed .done-toggle { color: var(--emerald); }
+
+    /* Modals */
+    .overlay {
       display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.78);
+      position: fixed; inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
       z-index: 9999;
-      justify-content: center;
-      align-items: center;
+      justify-content: center; align-items: center;
       padding: 16px;
     }
     .modal {
-      background: var(--surface);
+      background: #111827;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      width: 100%;
-      max-width: 460px;
-      max-height: 90vh;
-      overflow-y: auto;
+      border-radius: 20px;
+      padding: 22px;
+      width: 100%; max-width: 460px;
+      max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.55);
     }
-    .modal h3 { margin: 0 0 12px; color: var(--accent); }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.85rem; margin-bottom: 4px; color: var(--muted); }
-    .form-group input, .form-group select, .form-group textarea {
+    .modal h3 { margin: 0 0 8px; font-size: 1.2rem; color: var(--primary); }
+    .modal p.desc { margin: 0 0 14px; font-size: 0.82rem; color: var(--muted); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
+      background: #0b1120;
+      color: #fff;
       font-size: 0.9rem;
     }
-    .status-msg { font-size: 0.85rem; margin: 10px 0; min-height: 22px; color: var(--gold); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--primary); }
+    .modal-status { font-size: 0.84rem; min-height: 22px; margin: 10px 0; color: var(--gold); font-weight: 700; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 16px 0; }
+      .grid { grid-template-columns: 1fr; }
+      .quote-text { font-size: 1rem; }
+      .tabs { width: 100%; }
+      .tab { flex: 1; text-align: center; padding: 7px 10px; font-size: 0.8rem; }
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="container header-inner">
-    <div class="brand">
-      <h1><span>Strong</span> | سترونج</h1>
-      <p>خارطة إتقان Agentic AI (45 دقيقة يومياً) — مربوطة بعملك في Boomi و T-SQL و Snowflake</p>
+<header class="hero">
+  <div class="wrap hero-top">
+    <div class="logo-group">
+      <div class="logo-mark">S</div>
+      <div class="logo-text">
+        <h1><span>Strong</span> | سترونج</h1>
+        <p>خارطة إتقان Agentic AI • 45 دقيقة يومياً • Boomi & T-SQL & Snowflake</p>
+      </div>
     </div>
-    <div class="top-actions">
-      <button class="btn-gh" onclick="openGhModal()">☁️ مزامنة GitHub</button>
-      <button class="btn-primary" onclick="openAddModal()">➕ تمديد الخطة</button>
-      <button onclick="exportBackup()">💾 تصدير JSON</button>
-      <button onclick="document.getElementById('importFile').click()">📂 استيراد</button>
-      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+    <div class="actions">
+      <button class="btn-gh" onclick="openModal('ghModal')">☁️ مزامنة GitHub</button>
+      <button class="btn-primary" onclick="openModal('addModal')">➕ تمديد الخطة</button>
+      <button onclick="exportJson()">💾 تصدير</button>
+      <button onclick="document.getElementById('importInput').click()">📂 استيراد</button>
+      <input type="file" id="importInput" accept=".json" style="display:none" onchange="importJson(event)" />
     </div>
   </div>
 </header>
 
-<div class="container">
-  <div class="quote-card">
-    <div>
+<main class="wrap">
+  <!-- Quote Card -->
+  <section class="quote-banner">
+    <div class="quote-content">
+      <span class="quote-label">✨ وقود الهمة</span>
       <p class="quote-text" id="quoteText"></p>
-      <p class="quote-source" id="quoteSource"></p>
+      <p class="quote-src" id="quoteSrc"></p>
     </div>
     <button onclick="nextQuote()">🔄 حكمة أخرى</button>
-  </div>
+  </section>
 
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-label">إجمالي النقاط المكتسبة</div>
-      <div class="stat-val" id="totalPoints">0</div>
-      <div class="stat-label" id="maxPointsLabel">من 0 نقطة</div>
+  <!-- Stats -->
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-title">إجمالي النقاط</div>
+      <div class="stat-num" id="statPoints">0</div>
+      <div class="stat-sub" id="statMaxPts">من 0 نقطة</div>
     </div>
-    <div class="stat-card">
-      <div class="stat-label">الأيام المكتملة</div>
-      <div class="stat-val" id="completedDays">0 / 0</div>
-      <div class="progress-bar"><div class="progress-fill" id="overallProgress"></div></div>
+    <div class="stat">
+      <div class="stat-title">الأيام المنجزة</div>
+      <div class="stat-num" id="statDays">0 / 0</div>
+      <div class="bar"><div class="bar-fill" id="statBar"></div></div>
     </div>
-    <div class="stat-card">
-      <div class="stat-label">نسبة الإنجاز الكلية</div>
-      <div class="stat-val" id="progressPercent">0%</div>
-      <div class="stat-label" id="rankLabel">مستوى: البداية القوية</div>
+    <div class="stat">
+      <div class="stat-title">نسبة الإنجاز والمستوى</div>
+      <div class="stat-num" id="statPct">0%</div>
+      <div class="stat-sub" id="statRank">البداية القوية</div>
     </div>
-    <div class="stat-card">
-      <div class="stat-label">حالة المزامنة السحابية</div>
-      <div class="stat-val" style="font-size:1.1rem;" id="syncBadge">محلي فقط</div>
-      <div class="stat-label" id="lastSyncText">اضغط مزامنة GitHub</div>
+    <div class="stat">
+      <div class="stat-title">المزامنة السحابية</div>
+      <div class="stat-num" style="font-size:1.15rem;margin-top:8px;" id="syncState">محلي فقط</div>
+      <div class="stat-sub" id="syncTime">اضغط مزامنة GitHub</div>
     </div>
-  </div>
+  </section>
 
-  <div class="filters">
-    <button class="filter-btn active" onclick="setWeekFilter('all', this)">الكل</button>
-    <button class="filter-btn" onclick="setWeekFilter(1, this)">الأسبوع 1</button>
-    <button class="filter-btn" onclick="setWeekFilter(2, this)">الأسبوع 2</button>
-    <button class="filter-btn" onclick="setWeekFilter(3, this)">الأسبوع 3</button>
-    <button class="filter-btn" onclick="setWeekFilter(4, this)">الأسبوع 4</button>
-    <button class="filter-btn" onclick="setWeekFilter('extra', this)">إضافي / ممتد</button>
-  </div>
+  <!-- Filters -->
+  <nav class="tabs" id="tabsBar">
+    <button class="tab active" onclick="setFilter('all', this)">الكل</button>
+    <button class="tab" onclick="setFilter(1, this)">الأسبوع 1</button>
+    <button class="tab" onclick="setFilter(2, this)">الأسبوع 2</button>
+    <button class="tab" onclick="setFilter(3, this)">الأسبوع 3</button>
+    <button class="tab" onclick="setFilter(4, this)">الأسبوع 4</button>
+    <button class="tab" onclick="setFilter('extra', this)">ممتد</button>
+  </nav>
 
-  <div id="roadmapContainer"></div>
-</div>
+  <!-- Roadmap -->
+  <div id="roadmap"></div>
+</main>
 
-<!-- نافذة مزامنة GitHub -->
-<div class="modal-overlay" id="ghModal">
+<!-- GitHub Sync Modal -->
+<div class="overlay" id="ghModal">
   <div class="modal">
     <h3>☁️ مزامنة التقدم مع GitHub</h3>
-    <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">
-      المستودع: <code>Mohamednasr2028/strong-roadmap</code> (ملف <code>data.json</code>)<br />
-      التوكن يُحفظ داخل متصفح هاتفك فقط ولا يُرفع أبداً إلى GitHub.
+    <p class="desc">
+      المستودع: <code>Mohamednasr2028/strong-roadmap</code> (ملف <code>data.json</code>).<br />
+      التوكن يُحفظ داخل متصفح هاتفك فقط ولا يُرفع إلى المستودع أبداً.
     </p>
-    <div class="form-group">
+    <div class="field">
       <label>GitHub Personal Access Token</label>
-      <input type="password" id="ghTokenInput" placeholder="github_pat_..." />
+      <input type="password" id="ghToken" placeholder="github_pat_..." />
     </div>
-    <div class="btn-row">
-      <button class="btn-primary" style="flex:1" onclick="saveGhToken()">حفظ التوكن</button>
-      <button class="btn-success" style="flex:1" onclick="pushToGitHub()">⬆️ رفع (Push)</button>
-      <button class="btn-warning" style="flex:1" onclick="pullFromGitHub()">⬇️ سحب (Pull)</button>
+    <div class="row">
+      <button class="btn-primary" style="flex:1" onclick="saveToken()">حفظ التوكن</button>
+      <button class="btn-emerald" style="flex:1" onclick="pushData()">⬆️ رفع (Push)</button>
+      <button class="btn-amber" style="flex:1" onclick="pullData()">⬇️ سحب (Pull)</button>
     </div>
-    <div class="status-msg" id="ghStatus"></div>
+    <div class="modal-status" id="ghStatus"></div>
     <button style="width:100%" onclick="closeModal('ghModal')">إغلاق</button>
   </div>
 </div>
 
-<!-- نافذة تمديد الخطة -->
-<div class="modal-overlay" id="addModal">
+<!-- Add Custom Day Modal -->
+<div class="overlay" id="addModal">
   <div class="modal">
-    <h3>➕ إضافة يوم أو مصدر جديد للخطة</h3>
-    <div class="form-group">
+    <h3>➕ تمديد الخطة وإضافة مهمة جديدة</h3>
+    <div class="field">
       <label>عنوان اليوم / المهمة</label>
-      <input type="text" id="newTitle" placeholder="مثال: بناء MCP Server بسيط" />
+      <input type="text" id="cTitle" placeholder="مثال: بناء MCP Server بسيط" />
     </div>
-    <div class="form-group">
-      <label>الأسبوع</label>
-      <select id="newWeek">
+    <div class="field">
+      <label>الأسبوع / القسم</label>
+      <select id="cWeek">
         <option value="1">الأسبوع 1</option>
         <option value="2">الأسبوع 2</option>
         <option value="3">الأسبوع 3</option>
         <option value="4">الأسبوع 4</option>
-        <option value="extra" selected>إضافي / الشهر الثاني</option>
+        <option value="extra" selected>مهام ممتدة (الشهر الثاني)</option>
       </select>
     </div>
-    <div class="form-group">
-      <label>نوع المذاكرة</label>
-      <input type="text" id="newType" value="تطبيق عملي" />
+    <div class="field">
+      <label>الشكل (مقال / فيديو / ملخص / تطبيق)</label>
+      <input type="text" id="cType" value="🛠️ تطبيق عملي" />
     </div>
-    <div class="form-group">
-      <label>المصدر ورابطه (اختياري)</label>
-      <input type="text" id="newSource" placeholder="اسم المصدر" />
-      <input type="url" id="newLink" placeholder="https://..." style="margin-top:6px" />
+    <div class="field">
+      <label>اسم المصدر والرابط (اختياري)</label>
+      <input type="text" id="cSource" placeholder="مثال: Anthropic Docs" />
+      <input type="url" id="cLink" placeholder="https://..." style="margin-top:6px" />
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>المذاكرة (20 دقيقة)</label>
-      <textarea id="newStudy" rows="2"></textarea>
+      <textarea id="cStudy" rows="2"></textarea>
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>التطبيق العملي (25 دقيقة)</label>
-      <textarea id="newPractice" rows="2"></textarea>
+      <textarea id="cPractice" rows="2"></textarea>
     </div>
-    <div class="form-group">
+    <div class="field">
       <label>النقاط</label>
-      <input type="number" id="newPoints" value="10" min="5" max="100" />
+      <input type="number" id="cPoints" value="10" min="5" max="100" />
     </div>
-    <div class="btn-row">
-      <button class="btn-success" style="flex:1" onclick="addCustomDay()">إضافة للجدول</button>
+    <div class="row">
+      <button class="btn-emerald" style="flex:1" onclick="addDay()">إضافة للجدول</button>
       <button onclick="closeModal('addModal')">إلغاء</button>
     </div>
   </div>
 </div>
 
 <script>
-const GH_CONFIG = {
+const GH = {
   owner: 'Mohamednasr2028',
   repo: 'strong-roadmap',
   path: 'data.json',
@@ -375,34 +483,33 @@ const GH_CONFIG = {
 };
 
 const QUOTES = [
-  { text: "﴿ وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ﴾", source: "سورة العنكبوت — آية 69" },
-  { text: "«أحبُّ الأعمالِ إلى اللهِ أدومُها وإن قَلَّ»", source: "صحيح البخاري ومسلم" },
-  { text: "«احرِص على ما ينفعُك، واستَعِن باللهِ ولا تعجَز»", source: "صحيح مسلم" },
-  { text: "﴿ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ ﴾", source: "سورة آل عمران — آية 159" },
-  { text: "لا تحسبنَّ المجدَ تمراً أنت آكلُه.. لن تبلغَ المجدَ حتى تلعقَ الصَّبِرا", source: "حكمة عربية" },
-  { text: "على قَدْرِ أهْلِ العَزْمِ تأتي العَزائِمُ.. وتَأتي على قَدْرِ الكِرامِ المَكارِمُ", source: "المتنبي" },
-  { text: "﴿ وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ ﴾", source: "سورة النجم — آية 39" },
-  { text: "الاستمرار على 45 دقيقة يومياً يهزم الحماس المنقطع دائماً.", source: "قاعدة Strong" }
+  { text: "﴿ وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ﴾", src: "سورة العنكبوت — آية 69" },
+  { text: "«أحبُّ الأعمالِ إلى اللهِ أدومُها وإن قَلَّ»", src: "صحيح البخاري ومسلم" },
+  { text: "«احرِص على ما ينفعُك، واستَعِن باللهِ ولا تعجَز»", src: "صحيح مسلم" },
+  { text: "﴿ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ ﴾", src: "سورة آل عمران — آية 159" },
+  { text: "على قَدْرِ أهْلِ العَزْمِ تأتي العَزائِمُ.. وتَأتي على قَدْرِ الكِرامِ المَكارِمُ", src: "المتنبي" },
+  { text: "﴿ وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ ﴾", src: "سورة النجم — آية 39" },
+  { text: "لا تحسبنَّ المجدَ تمراً أنت آكلُه.. لن تبلغَ المجدَ حتى تلعقَ الصَّبِرا", src: "حكمة عربية" },
+  { text: "45 دقيقة يومياً بتركيز حقيقي تهزم التشتت والحماس المؤقت.", src: "قاعدة Strong" }
 ];
 
-const DEFAULT_DAYS = [
-  // Week 1
-  { id: 1, week: 1, day: "اليوم 1 (السبت 26 ديسمبر)", title: "الفرق الجوهري بين Workflows و Agents", type: "📄 مقال", source: "Anthropic Engineering", link: "https://www.anthropic.com/research/building-effective-agents", study: "قراءة مقدمة مقال Building Effective Agents (أول قسمين).", practice: "تحديد 3 مهام يومية في شغلك: أيهما Workflow وأيهما Agent؟", points: 10 },
-  { id: 2, week: 1, day: "اليوم 2 (الأحد 27 ديسمبر)", title: "اللبنة الأساسية: Augmented LLM", type: "🖼️ رسم + مقال", source: "Anthropic Engineering", link: "https://www.anthropic.com/research/building-effective-agents", study: "فهم الرسم التوضيحي لـ Retrieval + Tools + Memory.", practice: "كتابة مسودة ملف AGENTS.md لمشاريع Boomi و T-SQL.", points: 10 },
-  { id: 3, week: 1, day: "اليوم 3 (الإثنين 28 ديسمبر)", title: "نمط Prompt Chaining", type: "📄 مقال + ملخص", source: "Anthropic Engineering", link: "https://www.anthropic.com/research/building-effective-agents", study: "قراءة قسم Prompt Chaining و Routing في المقال.", practice: "تقسيم برومبت refactoring لـ T-SQL إلى خطوتين واضحتين.", points: 10 },
-  { id: 4, week: 1, day: "اليوم 4 (الثلاثاء 29 ديسمبر)", title: "أنماط Parallelization و Orchestrator", type: "📄 مقال", source: "Anthropic Engineering", link: "https://www.anthropic.com/research/building-effective-agents", study: "قراءة باقي أنماط الـ Workflows في مقال Anthropic.", practice: "تحديث AGENTS.md بمعايير Error Logs في Zones Ramp.", points: 10 },
-  { id: 5, week: 1, day: "اليوم 5 (الأربعاء 30 ديسمبر)", title: "مقدمة عملية في هندسة الأوامر", type: "🛠️ تطبيق", source: "Anthropic Docs", link: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview", study: "مراجعة قواعد الوضوح والفصل باستخدام XML/Markdown tags.", practice: "إعادة كتابة برومبت Groovy المتكرر لديك باستخدام هيكل ثابت.", points: 10 },
-  { id: 6, week: 1, day: "اليوم 6 (الخميس 31 ديسمبر)", title: "تلخيص الأسبوع الأول بدون تشتت", type: "📝 ملخص", source: "ملاحظاتك الخاصة", link: "", study: "مراجعة ملف AGENTS.md والتأكد أنه مختصر وموفر للتوكنز.", practice: "تجربة AGENTS.md في مهمة حقيقية اليوم وقياس توفير الوقت.", points: 15 },
-  { id: 7, week: 1, day: "اليوم 7 (الجمعة 1 يناير)", title: "مراجعة الجمعة وتثبيت العادة", type: "🧘 مراجعة", source: "تقييم أسبوعي", link: "", study: "لا تذاكر جديداً اليوم — راجع نقاطك وأكثر برومبت أفادك.", practice: "احذف أي أسلوب استهلك وقتك واستعد للأسبوع الثاني.", points: 15 },
-  // Week 2
+const BASE_DAYS = [
+  { id: 1, week: 1, day: "اليوم 1 • السبت 26 ديسمبر", title: "الفرق الجوهري بين Workflows و Agents", type: "📄 مقال", source: "Anthropic Engineering", link: "https://www.anthropic.com/research/building-effective-agents", study: "قراءة مقدمة مقال Building Effective Agents (أول قسمين).", practice: "تحديد 3 مهام يومية في شغلك: أيهما Workflow وأيهما Agent؟", points: 10 },
+  { id: 2, week: 1, day: "اليوم 2 • الأحد 27 ديسمبر", title: "اللبنة الأساسية: Augmented LLM", type: "🖼️ رسم + مقال", source: "Anthropic Engineering", link: "https://www.anthropic.com/research/building-effective-agents", study: "فهم الرسم التوضيحي لـ Retrieval + Tools + Memory.", practice: "كتابة مسودة ملف AGENTS.md لمشاريع Boomi و T-SQL.", points: 10 },
+  { id: 3, week: 1, day: "اليوم 3 • الإثنين 28 ديسمبر", title: "نمط Prompt Chaining", type: "📄 مقال + ملخص", source: "Anthropic Engineering", link: "https://www.anthropic.com/research/building-effective-agents", study: "قراءة قسم Prompt Chaining و Routing في المقال.", practice: "تقسيم برومبت refactoring لـ T-SQL إلى خطوتين واضحتين.", points: 10 },
+  { id: 4, week: 1, day: "اليوم 4 • الثلاثاء 29 ديسمبر", title: "أنماط Parallelization و Orchestrator", type: "📄 مقال", source: "Anthropic Engineering", link: "https://www.anthropic.com/research/building-effective-agents", study: "قراءة باقي أنماط الـ Workflows في مقال Anthropic.", practice: "تحديث AGENTS.md بمعايير Error Logs في Zones Ramp.", points: 10 },
+  { id: 5, week: 1, day: "اليوم 5 • الأربعاء 30 ديسمبر", title: "مقدمة عملية في هندسة الأوامر", type: "🛠️ تطبيق", source: "Anthropic Docs", link: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview", study: "مراجعة قواعد الوضوح والفصل باستخدام XML/Markdown tags.", practice: "إعادة كتابة برومبت Groovy المتكرر لديك باستخدام هيكل ثابت.", points: 10 },
+  { id: 6, week: 1, day: "اليوم 6 • الخميس 31 ديسمبر", title: "تلخيص الأسبوع الأول بدون تشتت", type: "📝 ملخص", source: "ملاحظاتك الخاصة", link: "", study: "مراجعة ملف AGENTS.md والتأكد أنه مختصر وموفر للتوكنز.", practice: "تجربة AGENTS.md في مهمة حقيقية اليوم وقياس توفير الوقت.", points: 15 },
+  { id: 7, week: 1, day: "اليوم 7 • الجمعة 1 يناير", title: "مراجعة الجمعة وتثبيت العادة", type: "🧘 مراجعة", source: "تقييم أسبوعي", link: "", study: "لا تذاكر جديداً اليوم — راجع نقاطك وأكثر برومبت أفادك.", practice: "احذف أي أسلوب استهلك وقتك واستعد للأسبوع الثاني.", points: 15 },
+
   { id: 8, week: 2, day: "اليوم 8", title: "مقدمة في Agentic AI و Tool Use", type: "🎥 فيديو", source: "DeepLearning.AI", link: "https://www.deeplearning.ai/short-courses/", study: "أول درس في دورة قصيرة عن Agentic AI / Function Calling.", practice: "حصر 3 أدوات أو إجراءات متكررة في شغلك اليومي.", points: 10 },
   { id: 9, week: 2, day: "اليوم 9", title: "كيف يستدعي الـ AI الأدوات (Tools)", type: "🎥 فيديو", source: "DeepLearning.AI", link: "https://www.deeplearning.ai/short-courses/", study: "مشاهدة درس تصميم الـ Tool Definitions ووصفها بدقة.", practice: "كتابة وصف مهارة boomi-groovy-debugger (SKILL.md).", points: 10 },
   { id: 10, week: 2, day: "اليوم 10", title: "تصميم مهارة مراجعة SQL", type: "🛠️ تطبيق", source: "Official Docs", link: "https://docs.anthropic.com/", study: "مراجعة أفضل ممارسات تقسيم التعليمات عند الطلب.", practice: "إنشاء مهارة tsql-prod-refactor لتحويل الـ Procedures لـ LEFT JOIN.", points: 10 },
-  { id: 11, week: 2, day: "اليوم 11", title: "تصميم مهارة Snowflake Upsert", type: "🛠️ تطبيق", source: "Official Docs", link: "https://docs.snowflake.com/", study: "تحديد الحالات الحرجة في MERGE INTO (nulls/duplicates).", practice: "بناء قالب snowflake-upsert-architect متوافق مع Boomi.", points: 10 },
+  { id: 11, week: 2, day: "اليوم 11", title: "تصميم مهارة Snowflake Upsert", type: "🛠️ تطبيق", source: "Snowflake Docs", link: "https://docs.snowflake.com/", study: "تحديد الحالات الحرجة في MERGE INTO (nulls/duplicates).", practice: "بناء قالب snowflake-upsert-architect متوافق مع Boomi.", points: 10 },
   { id: 12, week: 2, day: "اليوم 12", title: "الربط مع RestAPI و JSON", type: "🎥 فيديو + كود", source: "DeepLearning.AI", link: "https://www.deeplearning.ai/short-courses/", study: "ملاحظة كيف يتعامل الـ Agent مع أخطاء الـ API.", practice: "اختبار المهارات على مثال خطأ RestAPI حقيقي.", points: 10 },
   { id: 13, week: 2, day: "اليوم 13", title: "تنظيف وتقليص استهلاك التوكنز", type: "📝 ملخص", source: "ملاحظاتك", link: "", study: "اختصار أوصاف المهارات الثلاث لأقل عدد كلمات ممكن.", practice: "قياس فرق السرعة والدقة قبل وبعد استخدام المهارات.", points: 15 },
   { id: 14, week: 2, day: "اليوم 14", title: "مراجعة الجمعة (الأسبوع الثاني)", type: "🧘 مراجعة", source: "تقييم أسبوعي", link: "", study: "تدوين أكثر مهارة وفرت عليك وقتاً هذا الأسبوع.", practice: "مزامنة التقدم مع GitHub (Push) وأخذ راحة ذهنية.", points: 15 },
-  // Week 3
+
   { id: 15, week: 3, day: "اليوم 15", title: "نمط المراجعة الذاتية (Reflection)", type: "🎥 فيديو", source: "DeepLearning.AI", link: "https://www.deeplearning.ai/short-courses/", study: "فهم فكرة Producer vs Reviewer في الـ Agents.", practice: "إضافة خطوة 'راجع الكود كمهندس أمان وأداء' لبرومبت اليوم.", points: 10 },
   { id: 16, week: 3, day: "اليوم 16", title: "تطبيق Reflection على Groovy", type: "🛠️ تطبيق", source: "Boomi Work", link: "", study: "مراجعة قائمة الأخطاء الشائعة في DDPs / DPPs.", practice: "جعل الـ AI يكتب سكربت Groovy ثم يراجعه بحثاً عن Hardcoded values.", points: 10 },
   { id: 17, week: 3, day: "اليوم 17", title: "نمط التخطيط (Planning)", type: "🎥 فيديو", source: "DeepLearning.AI", link: "https://www.deeplearning.ai/short-courses/", study: "مشاهدة درس تقسيم المهمة المعقدة لخطوات قبل التنفيذ.", practice: "طلب خطة تنفيذ مرقمة من الـ AI قبل تعديل أي Stored Procedure.", points: 10 },
@@ -410,317 +517,249 @@ const DEFAULT_DAYS = [
   { id: 19, week: 3, day: "اليوم 19", title: "معالجة الأخطاء (Error Handling)", type: "🛠️ تطبيق", source: "Zones Ramp", link: "", study: "تحديد كيف يجب أن يرد الـ AI عندما يفشل الكود.", practice: "بناء حلقة تصحيح خطأ منظمة لرسائل الـ Error Logs.", points: 10 },
   { id: 20, week: 3, day: "اليوم 20", title: "تجربة متكاملة على مهمة إنتاج", type: "🛠️ تطبيق", source: "عملك اليومي", link: "", study: "دمج التخطيط + التنفيذ + المراجعة الذاتية في جلسة واحدة.", practice: "توثيق النتيجة النهائية ومقارنتها بأسلوبك السابق.", points: 15 },
   { id: 21, week: 3, day: "اليوم 21", title: "مراجعة الجمعة (الأسبوع الثالث)", type: "🧘 مراجعة", source: "تقييم أسبوعي", link: "", study: "تحديث قائمة نقاط القوة والمشاكل المتبقية.", practice: "مزامنة التقدم مع GitHub (Push).", points: 15 },
-  // Week 4
+
   { id: 22, week: 4, day: "اليوم 22", title: "أساسيات تقييم الـ Agents (Evals)", type: "📄 مقال", source: "Anthropic Docs", link: "https://docs.anthropic.com/", study: "فهم كيف تقيس جودة مخرجات الـ AI بدون انطباعات عشوائية.", practice: "وضع 3 معايير نجاح واضحة لمهامك اليومية.", points: 10 },
   { id: 23, week: 4, day: "اليوم 23", title: "تقليل الهلوسة والتحقق", type: "🛠️ تطبيق", source: "ملاحظاتك", link: "", study: "استخدام قواعد الإثبات المباشر ورفض التخمين.", practice: "اختبار القاعدة على استعلام T-SQL معقد.", points: 10 },
   { id: 24, week: 4, day: "اليوم 24", title: "بناء سير عملك الشخصي الكامل", type: "🖼️ مخطط", source: "تطبيق شامل", link: "", study: "رسم خارطة عملك اليومية (Task -> Skill -> Review).", practice: "تجميع ملفات AGENTS.md و SKILL.md في مجلد واحد منظم.", points: 10 },
-  { id: 25, week: 4, day: "اليوم 25", title: "التوثيق والأتمتة المستدامة", type: "🛠️ تطبيق", source: "عملك اليومي", link: "", study: "تحويل القواعد الناجحة لقوالب سريعة النسخ.", practice: "مشاركة أو حفظ ملخص نظامك داخل مستودع خاص بك.", points: 10 },
+  { id: 25, week: 4, day: "اليوم 25", title: "التوثيق والأتمتة المستدامة", type: "🛠️ تطبيق", source: "عملك اليومي", link: "", study: "تحويل القواعد الناجحة لقوالب سريعة النسخ.", practice: "حفظ ملخص نظامك داخل مستودع خاص بك.", points: 10 },
   { id: 26, week: 4, day: "اليوم 26", title: "استكشاف الخطوة القادمة (MCP)", type: "📄 مقال", source: "Model Context Protocol", link: "https://modelcontextprotocol.io/", study: "قراءة فكرة MCP بشكل سريع بدون تعمق مرهق.", practice: "تدوين فكرة واحدة فقط لتطبيقها في الشهر الثاني.", points: 10 },
   { id: 27, week: 4, day: "اليوم 27", title: "قياس الأثر الحقيقي للشهر", type: "📝 ملخص", source: "تقريرك الشهري", link: "", study: "كم ساعة وفرها لك هذا النظام خلال الشهر؟", practice: "إضافة مهام الشهر الثاني من زر (تمديد الخطة).", points: 15 },
-  { id: 28, week: 4, day: "اليوم 28", title: "احتفال الإنجاز ومراجعة الشهر", type: "🏆 إنجاز", source: "Strong", link: "", study: "الحمد لله على التوفيق والاستمرار.", practice: "مزامنة النسخة النهائية على GitHub (Push) والبدء بالمرحلة التالية.", points: 20 }
+  { id: 28, week: 4, day: "اليوم 28", title: "احتفال الإنجاز ومراجعة الشهر", type: "🏆 إنجاز", source: "Strong", link: "", study: "الحمد لله على التوفيق والاستمرار.", practice: "مزامنة النسخة النهائية على GitHub (Push).", points: 20 }
 ];
 
-const STORAGE_KEY = 'strong_roadmap_state_v2';
+const KEY = 'strong_roadmap_state_v2';
 let state = loadState();
-let currentFilter = 'all';
-let quoteIdx = Math.floor(Math.random() * QUOTES.length);
+let filter = 'all';
+let qIdx = Math.floor(Math.random() * QUOTES.length);
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    const r = localStorage.getItem(KEY);
+    if (r) return JSON.parse(r);
   } catch (e) {}
   return { completed: {}, notes: {}, customDays: [], lastSync: null };
 }
-
 function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  localStorage.setItem(KEY, JSON.stringify(state));
   updateStats();
 }
-
-function getAllDays() {
-  return [...DEFAULT_DAYS, ...(state.customDays || [])];
-}
+function allDays() { return [...BASE_DAYS, ...(state.customDays || [])]; }
 
 function renderQuote() {
-  const q = QUOTES[quoteIdx % QUOTES.length];
-  document.getElementById('quoteText').innerText = q.text;
-  document.getElementById('quoteSource').innerText = q.source;
+  const q = QUOTES[qIdx % QUOTES.length];
+  document.getElementById('quoteText').textContent = q.text;
+  document.getElementById('quoteSrc').textContent = q.src;
 }
+function nextQuote() { qIdx = (qIdx + 1) % QUOTES.length; renderQuote(); }
 
-function nextQuote() {
-  quoteIdx = (quoteIdx + 1) % QUOTES.length;
-  renderQuote();
-}
-
-function setWeekFilter(filter, btn) {
-  currentFilter = filter;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+function setFilter(f, btn) {
+  filter = f;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
-  renderRoadmap();
+  render();
 }
-
-function toggleDay(id) {
+function toggle(id) {
   state.completed[id] = !state.completed[id];
   saveState();
-  renderRoadmap();
+  render();
 }
-
-function updateNote(id, val) {
-  state.notes[id] = val;
+function setNote(id, v) {
+  state.notes[id] = v;
   saveState();
 }
 
 function updateStats() {
-  const days = getAllDays();
-  let totalPts = 0, maxPts = 0, doneCount = 0;
-  days.forEach(d => {
+  const list = allDays();
+  let pts = 0, max = 0, done = 0;
+  list.forEach(d => {
     const p = Number(d.points) || 10;
-    maxPts += p;
-    if (state.completed[d.id]) {
-      totalPts += p;
-      doneCount++;
-    }
+    max += p;
+    if (state.completed[d.id]) { pts += p; done++; }
   });
-  const pct = days.length ? Math.round((doneCount / days.length) * 100) : 0;
-  document.getElementById('totalPoints').innerText = totalPts;
-  document.getElementById('maxPointsLabel').innerText = `من ${maxPts} نقطة`;
-  document.getElementById('completedDays').innerText = `${doneCount} / ${days.length}`;
-  document.getElementById('overallProgress').style.width = `${pct}%`;
-  document.getElementById('progressPercent').innerText = `${pct}%`;
+  const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+  document.getElementById('statPoints').textContent = pts;
+  document.getElementById('statMaxPts').textContent = `من ${max} نقطة`;
+  document.getElementById('statDays').textContent = `${done} / ${list.length}`;
+  document.getElementById('statBar').style.width = `${pct}%`;
+  document.getElementById('statPct').textContent = `${pct}%`;
 
   let rank = "البداية القوية 🌱";
   if (pct >= 25) rank = "ثابت على الطريق 🔥";
   if (pct >= 50) rank = "متقن ومتقدم ⚡";
   if (pct >= 80) rank = "مستوى احترافي 🚀";
   if (pct === 100) rank = "بطل Strong 🏆";
-  document.getElementById('rankLabel').innerText = rank;
+  document.getElementById('statRank').textContent = rank;
 
-  const hasToken = !!localStorage.getItem('strong_gh_token');
-  document.getElementById('syncBadge').innerText = hasToken ? "جاهز للمزامنة ✅" : "محلي فقط";
-  if (state.lastSync) {
-    document.getElementById('lastSyncText').innerText = `آخر مزامنة: ${state.lastSync}`;
-  }
+  const hasTok = !!localStorage.getItem('strong_gh_token');
+  document.getElementById('syncState').textContent = hasTok ? "متصل وجاهز ✅" : "محلي فقط";
+  if (state.lastSync) document.getElementById('syncTime').textContent = `آخر مزامنة: ${state.lastSync}`;
 }
 
-function renderRoadmap() {
-  const container = document.getElementById('roadmapContainer');
-  const days = getAllDays().filter(d => currentFilter === 'all' || String(d.week) === String(currentFilter));
+function render() {
+  const el = document.getElementById('roadmap');
+  const days = allDays().filter(d => filter === 'all' || String(d.week) === String(filter));
   const groups = {};
   days.forEach(d => {
     const k = d.week;
     if (!groups[k]) groups[k] = [];
     groups[k].push(d);
   });
-
-  const weekNames = {
-    1: "الأسبوع الأول: الأساسيات وهندسة الأوامر (بدون تعقيد)",
-    2: "الأسبوع الثاني: الأدوات والمهارات (Tool Use & Skills)",
-    3: "الأسبوع الثالث: المراجعة الذاتية والتخطيط (Reflection & Planning)",
-    4: "الأسبوع الرابع: التقييم وبناء سير العمل الكامل (Evaluation)",
+  const names = {
+    1: "الأسبوع الأول • الأساسيات وهندسة الأوامر",
+    2: "الأسبوع الثاني • الأدوات والمهارات (Tool Use & Skills)",
+    3: "الأسبوع الثالث • المراجعة الذاتية والتخطيط",
+    4: "الأسبوع الرابع • التقييم وبناء سير العمل الكامل",
     extra: "مهام ومصادر ممتدة (تمديد الخطة)"
   };
 
-  container.innerHTML = Object.keys(groups).map(k => {
-    const list = groups[k];
-    const doneInWeek = list.filter(d => state.completed[d.id]).length;
+  el.innerHTML = Object.keys(groups).map(k => {
+    const items = groups[k];
+    const done = items.filter(d => state.completed[d.id]).length;
     return `
-      <div class="week-section">
-        <div class="week-title">
-          <span>${weekNames[k] || 'قسم إضافي'}</span>
-          <span style="font-size:0.85rem;color:var(--muted)">${doneInWeek} / ${list.length}</span>
+      <section class="week-block">
+        <div class="week-head">
+          <h2>${names[k] || 'قسم إضافي'}</h2>
+          <span class="week-pill">${done} / ${items.length} مكتمل</span>
         </div>
-        <div class="days-grid">
-          ${list.map(d => {
-            const isDone = !!state.completed[d.id];
-            const noteVal = (state.notes && state.notes[d.id]) ? state.notes[d.id] : '';
+        <div class="grid">
+          ${items.map(d => {
+            const ok = !!state.completed[d.id];
+            const n = (state.notes && state.notes[d.id]) || '';
             return `
-              <div class="day-card ${isDone ? 'done' : ''}">
-                <div class="day-header">
+              <article class="card ${ok ? 'completed' : ''}">
+                <div class="card-top">
                   <div>
-                    <span class="day-badge">${d.day || 'يوم إضافي'}</span>
-                    <div class="day-title">${d.title}</div>
+                    <span class="day-chip">${d.day || 'مهمة إضافية'}</span>
+                    <h3 class="card-title">${d.title}</h3>
                   </div>
-                  <span class="pts-badge">${d.points || 10} نقطة</span>
+                  <span class="pts-chip">${d.points || 10} نقطة</span>
                 </div>
-                <div class="meta-row">
-                  <span class="tag">${d.type || 'مذاكرة'}</span>
-                  ${d.link ? `<a class="source-link" href="${d.link}" target="_blank">🔗 ${d.source || 'المصدر'}</a>` : `<span>📚 ${d.source || 'ذاتي'}</span>`}
+                <div class="meta">
+                  <span class="type-tag">${d.type || 'مذاكرة'}</span>
+                  ${d.link ? `<a class="src-link" href="${d.link}" target="_blank">🔗 ${d.source || 'المصدر'}</a>` : `<span>📚 ${d.source || 'ذاتي'}</span>`}
                 </div>
-                <div class="task-box">
-                  <strong>📖 المذاكرة (20 دقيقة):</strong>
-                  ${d.study}
-                </div>
-                <div class="task-box">
-                  <strong>🛠️ التطبيق العملي (25 دقيقة):</strong>
-                  ${d.practice}
-                </div>
-                <textarea class="notes-input" placeholder="ملاحظاتك أو رابط ما أنجزته..." oninput="updateNote('${d.id}', this.value)">${noteVal}</textarea>
-                <label class="check-row">
-                  <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleDay('${d.id}')" />
-                  <span>${isDone ? '✅ تم الإنجاز وكسب النقاط!' : 'تحديد كمكتمل'}</span>
+                <div class="slot"><b>📖 المذاكرة (20 دقيقة)</b>${d.study}</div>
+                <div class="slot practice"><b>🛠️ التطبيق العملي (25 دقيقة)</b>${d.practice}</div>
+                <textarea class="note" placeholder="ملاحظاتك أو خلاصة اليوم..." oninput="setNote('${d.id}', this.value)">${n}</textarea>
+                <label class="done-toggle">
+                  <input type="checkbox" ${ok ? 'checked' : ''} onchange="toggle('${d.id}')" />
+                  <span>${ok ? '✅ أحسنت! تم الإنجاز وكسب النقاط' : 'تحديد اليوم كمكتمل'}</span>
                 </label>
-              </div>
+              </article>
             `;
           }).join('')}
         </div>
-      </div>
+      </section>
     `;
   }).join('');
   updateStats();
 }
 
-function openGhModal() {
-  document.getElementById('ghTokenInput').value = localStorage.getItem('strong_gh_token') || '';
-  document.getElementById('ghStatus').innerText = '';
-  document.getElementById('ghModal').style.display = 'flex';
+function openModal(id) {
+  if (id === 'ghModal') {
+    document.getElementById('ghToken').value = localStorage.getItem('strong_gh_token') || '';
+    document.getElementById('ghStatus').textContent = '';
+  }
+  document.getElementById(id).style.display = 'flex';
 }
-function openAddModal() {
-  document.getElementById('addModal').style.display = 'flex';
-}
-function closeModal(id) {
-  document.getElementById(id).style.display = 'none';
-}
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
-function addCustomDay() {
-  const title = document.getElementById('newTitle').value.trim();
-  if (!title) return alert('اكتب عنوان اليوم/المهمة أولاً');
-  const newDay = {
-    id: 'c_' + Date.now(),
-    week: document.getElementById('newWeek').value,
-    day: 'مهمة مضافة',
-    title,
-    type: document.getElementById('newType').value.trim() || 'تطبيق',
-    source: document.getElementById('newSource').value.trim() || 'مصدر إضافي',
-    link: document.getElementById('newLink').value.trim(),
-    study: document.getElementById('newStudy').value.trim() || 'مراجعة المصدر.',
-    practice: document.getElementById('newPractice').value.trim() || 'تطبيق عملي مباشر.',
-    points: Number(document.getElementById('newPoints').value) || 10
-  };
+function addDay() {
+  const title = document.getElementById('cTitle').value.trim();
+  if (!title) return alert('اكتب عنوان المهمة أولاً');
   if (!state.customDays) state.customDays = [];
-  state.customDays.push(newDay);
+  state.customDays.push({
+    id: 'c_' + Date.now(),
+    week: document.getElementById('cWeek').value,
+    day: 'مهمة ممتدة',
+    title,
+    type: document.getElementById('cType').value.trim() || 'تطبيق',
+    source: document.getElementById('cSource').value.trim() || 'مصدر إضافي',
+    link: document.getElementById('cLink').value.trim(),
+    study: document.getElementById('cStudy').value.trim() || 'مراجعة المصدر.',
+    practice: document.getElementById('cPractice').value.trim() || 'تطبيق عملي.',
+    points: Number(document.getElementById('cPoints').value) || 10
+  });
   saveState();
   closeModal('addModal');
-  renderRoadmap();
-  document.getElementById('newTitle').value = '';
-  document.getElementById('newStudy').value = '';
-  document.getElementById('newPractice').value = '';
+  render();
+  document.getElementById('cTitle').value = '';
+  document.getElementById('cStudy').value = '';
+  document.getElementById('cPractice').value = '';
 }
 
-function exportBackup() {
+function exportJson() {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `strong-backup-${new Date().toISOString().slice(0,10)}.json`;
   a.click();
 }
-
-function importBackup(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
+function importJson(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
     try {
-      const data = JSON.parse(ev.target.result);
-      state = { completed: data.completed || {}, notes: data.notes || {}, customDays: data.customDays || [], lastSync: data.lastSync || null };
-      saveState();
-      renderRoadmap();
-      alert('تم استيراد النسخة الاحتياطية بنجاح ✅');
-    } catch (err) {
-      alert('ملف غير صالح');
-    }
+      const d = JSON.parse(ev.target.result);
+      state = { completed: d.completed || {}, notes: d.notes || {}, customDays: d.customDays || [], lastSync: d.lastSync || null };
+      saveState(); render();
+      alert('تم استيراد النسخة بنجاح ✅');
+    } catch { alert('ملف غير صالح'); }
   };
-  reader.readAsText(file);
+  r.readAsText(f);
 }
 
-function saveGhToken() {
-  const token = document.getElementById('ghTokenInput').value.trim();
-  const status = document.getElementById('ghStatus');
-  if (!token) {
-    status.innerText = '⚠️ أدخل التوكن أولاً.';
-    return;
-  }
-  localStorage.setItem('strong_gh_token', token);
-  status.innerText = '✅ تم حفظ التوكن محلياً داخل متصفحك فقط.';
+function saveToken() {
+  const t = document.getElementById('ghToken').value.trim();
+  const s = document.getElementById('ghStatus');
+  if (!t) { s.textContent = '⚠️ أدخل التوكن أولاً.'; return; }
+  localStorage.setItem('strong_gh_token', t);
+  s.textContent = '✅ تم حفظ التوكن محلياً داخل متصفحك.';
   updateStats();
 }
 
-async function pushToGitHub() {
+async function pushData() {
   const token = localStorage.getItem('strong_gh_token');
-  const status = document.getElementById('ghStatus');
-  if (!token) {
-    status.innerText = '⚠️ احفظ التوكن أولاً.';
-    return;
-  }
-  status.innerText = '⏳ جاري رفع بياناتك إلى GitHub...';
-  const apiUrl = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/${GH_CONFIG.path}`;
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: 'application/vnd.github+json',
-    'Content-Type': 'application/json'
-  };
+  const s = document.getElementById('ghStatus');
+  if (!token) { s.textContent = '⚠️ احفظ التوكن أولاً.'; return; }
+  s.textContent = '⏳ جاري رفع بياناتك إلى GitHub...';
+  const url = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
+  const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
   try {
-    let sha = undefined;
-    const checkRes = await fetch(apiUrl, { headers });
-    if (checkRes.ok) {
-      const existing = await checkRes.json();
-      sha = existing.sha;
-    }
+    let sha;
+    const chk = await fetch(url, { headers });
+    if (chk.ok) sha = (await chk.json()).sha;
     state.lastSync = new Date().toLocaleString('ar-EG');
     saveState();
-    const jsonStr = JSON.stringify(state, null, 2);
-    const contentBase64 = btoa(unescape(encodeURIComponent(jsonStr)));
-    const res = await fetch(apiUrl, {
-      method: 'PUT',
-      headers,
-      body: JSON.stringify({
-        message: `Sync Strong progress - ${new Date().toISOString().slice(0,10)}`,
-        content: contentBase64,
-        branch: GH_CONFIG.branch,
-        ...(sha && { sha })
-      })
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(state, null, 2))));
+    const res = await fetch(url, {
+      method: 'PUT', headers,
+      body: JSON.stringify({ message: `Sync Strong - ${new Date().toISOString().slice(0,10)}`, content, branch: GH.branch, ...(sha && { sha }) })
     });
-    if (res.ok) {
-      status.innerText = '✅ تمت المزامنة وحفظ data.json في مستودعك بنجاح!';
-    } else {
-      status.innerText = `❌ فشل الرفع (خطأ ${res.status}). تأكد من صلاحية Contents: Read and write للتوكن.`;
-    }
-  } catch (err) {
-    status.innerText = '❌ حدث خطأ في الاتصال بـ GitHub.';
-  }
+    s.textContent = res.ok ? '✅ تمت المزامنة مع data.json بنجاح!' : `❌ فشل الرفع (خطأ ${res.status}).`;
+  } catch { s.textContent = '❌ خطأ في الاتصال.'; }
 }
 
-async function pullFromGitHub() {
+async function pullData() {
   const token = localStorage.getItem('strong_gh_token');
-  const status = document.getElementById('ghStatus');
-  status.innerText = '⏳ جاري سحب أحدث نسخة من GitHub...';
-  const apiUrl = `https://api.github.com/repos/${GH_CONFIG.owner}/${GH_CONFIG.repo}/contents/${GH_CONFIG.path}`;
+  const s = document.getElementById('ghStatus');
+  s.textContent = '⏳ جاري سحب البيانات من GitHub...';
+  const url = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
   const headers = token ? { Authorization: `Bearer ${token}` } : {};
   try {
-    const res = await fetch(apiUrl, { headers });
-    if (!res.ok) {
-      status.innerText = '⚠️ لم يتم العثور على ملف data.json بعد في المستودع. اضغط رفع (Push) أولاً.';
-      return;
-    }
+    const res = await fetch(url, { headers });
+    if (!res.ok) { s.textContent = '⚠️ لا يوجد ملف data.json بعد. اضغط رفع أولاً.'; return; }
     const file = await res.json();
-    const decoded = decodeURIComponent(escape(atob(file.content.replace(/\n/g, ''))));
-    const data = JSON.parse(decoded);
-    state = {
-      completed: data.completed || {},
-      notes: data.notes || {},
-      customDays: data.customDays || [],
-      lastSync: data.lastSync || new Date().toLocaleString('ar-EG')
-    };
-    saveState();
-    renderRoadmap();
-    status.innerText = '✅ تم سحب التقدم وتحديث الصفحة بنجاح!';
-  } catch (err) {
-    status.innerText = '❌ حدث خطأ أثناء السحب من GitHub.';
-  }
+    const d = JSON.parse(decodeURIComponent(escape(atob(file.content.replace(/\n/g, '')))));
+    state = { completed: d.completed || {}, notes: d.notes || {}, customDays: d.customDays || [], lastSync: d.lastSync || new Date().toLocaleString('ar-EG') };
+    saveState(); render();
+    s.textContent = '✅ تم سحب التقدم وتحديث الصفحة!';
+  } catch { s.textContent = '❌ خطأ أثناء السحب.'; }
 }
 
 renderQuote();
-renderRoadmap();
+render();
 </script>
 </body>
 </html>
